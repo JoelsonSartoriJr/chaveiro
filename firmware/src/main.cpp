@@ -1,5 +1,5 @@
 // keychan: ESP32-C3 Super Mini + tela ST7789 240x280.
-// Rede WiFi própria, página em http://192.168.4.1, imagem/animação na flash.
+// Sempre ligado enquanto houver bateria. Rede WiFi própria, página em http://192.168.4.1, imagem/animação na flash.
 // Regra: só o loop() desenha; a tarefa de rede só muda as variáveis de estado.
 #include <Arduino.h>
 #include <Adafruit_ST7789.h>
@@ -9,9 +9,7 @@
 #include <WebServer.h>
 #include <WebSocketsServer.h>
 #include <WiFi.h>
-#include <driver/gpio.h>
 #include <esp_partition.h>
-#include <esp_sleep.h>
 #include "config.h"
 #include "web_page.h"  // gerado por scripts/prebuild.py
 
@@ -327,43 +325,8 @@ void netBegin() {
   xTaskCreate(netTask, "net", 8192, nullptr, 2, nullptr);
 }
 
-// ---------------- botão (segurar = dormir, apertar = acordar) ----------------
-bool armed = false;  // o aperto que acordou não conta
-uint32_t downAt = 0;
-
-void sleepNow() {
-  tft.fillScreen(ST77XX_BLACK);
-  centered("Desligando...", SCREEN_H / 2, 2, GRAY);
-  delay(400);
-  tft.enableSleep(true);
-  WiFi.mode(WIFI_OFF);
-  digitalWrite(PIN_LED, HIGH);
-  ledcDetach(PIN_TFT_BL);  // luz de fundo presa em LOW durante o sono
-  pinMode(PIN_TFT_BL, OUTPUT);
-  digitalWrite(PIN_TFT_BL, LOW);
-  gpio_hold_en((gpio_num_t)PIN_TFT_BL);
-  gpio_deep_sleep_hold_en();
-  while (digitalRead(PIN_BTN) == LOW) delay(10);
-  delay(50);
-  gpio_pullup_en((gpio_num_t)PIN_BTN);
-  gpio_pulldown_dis((gpio_num_t)PIN_BTN);
-  esp_deep_sleep_enable_gpio_wakeup(1ULL << PIN_BTN, ESP_GPIO_WAKEUP_GPIO_LOW);
-  esp_deep_sleep_start();
-}
-
-void servicePower(uint32_t now) {
-  digitalWrite(PIN_LED, apReady || ((now / 120) & 1) ? LOW : HIGH);  // aceso = rede no ar; piscando = falha
-  if (digitalRead(PIN_BTN) != LOW) { armed = true; downAt = 0; return; }
-  if (!armed) return;
-  if (!downAt) downAt = now;
-  if (now - downAt >= HOLD_OFF_MS && !busy) sleepNow();
-}
-
 // ---------------- setup / loop ----------------
 void setup() {
-  gpio_deep_sleep_hold_dis();
-  gpio_hold_dis((gpio_num_t)PIN_TFT_BL);
-  pinMode(PIN_BTN, INPUT_PULLUP);
   pinMode(PIN_LED, OUTPUT);
   digitalWrite(PIN_LED, HIGH);
   prefs.begin("keychan", false);
@@ -383,7 +346,7 @@ void setup() {
 
 void loop() {
   const uint32_t now = millis();
-  servicePower(now);
+  digitalWrite(PIN_LED, apReady || ((now / 120) & 1) ? LOW : HIGH);  // aceso = rede no ar; piscando = falha
   if (invDirty) { invDirty = false; tft.invertDisplay(inv); }
   if (modeDirty) {
     modeDirty = false;

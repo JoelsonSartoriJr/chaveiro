@@ -72,8 +72,14 @@ c = pin(330, 200, "R", "OUT+"); d = pin(330, 280, "R", "OUT−")
 ux0, ux1 = 480, 660
 part(ux0, 120, ux1, 470, "U1", "ESP32-C3 Super Mini", "J1 = USB-C de gravação (em cima)")
 p5 = pin(ux0, 200, "L", "5V"); pg = pin(ux0, 280, "L", "GND"); p3 = pin(ux0, 400, "L", "3V3")
-L((c, 200), (p5, 200)); L((d, 280), (pg, 280))
-T((c + p5) / 2, 190, "+5V", 10, w=700, col=PWR)
+L((d, 280), (pg, 280))
+# D1: anodo no OUT+, catodo no 5V (impede o USB de J1 de alimentar a bateria)
+dxa, dxk = 397, 413
+L((c, 200), (dxa, 200)); L((dxk, 200), (p5, 200))
+o.append(f'<polygon points="{dxa},{192} {dxa},{208} {dxk},{200}" fill="{INK}"/>')
+L((dxk, 191), (dxk, 209), sw=2.2)
+T(405, 176, "D1", 12, w=700, col=BOX); T(405, 222, "1N5819", 10, col=MUT)
+T((c + dxa) / 2, 190, "VOUT", 10, w=700, col=PWR); T((dxk + p5) / 2, 190, "+5V", 10, w=700, col=PWR)
 dot(400, 280); gnd(400, 280)
 label(p3, 400, "+3V3", "L")
 sig = [("GPIO4", 160, "CLK", "SCLK", "laranja"), ("GPIO6", 195, "DIN", "MOSI", "verde"), ("GPIO7", 230, "CS", "CS", "amarelo"),
@@ -89,23 +95,17 @@ for g, y, dn, net, cor in sig:
 v = pin(dx0, 400, "L", "VCC"); label(v, 400, "+3V3", "L")
 gd = pin(dx0, 440, "L", "GND"); L((gd, 440), (gd - 20, 440)); gnd(gd - 20, 440)
 
-# SW1 no GPIO5, LED interno no GPIO8
-s = pin(ux1, 380, "R", "GPIO5")
-L((s, 380), (720, 380), (720, 470))
-o.append(f'<circle cx="720" cy="474" r="3" fill="none" stroke="{INK}" stroke-width="1.4"/>'
-         f'<circle cx="720" cy="504" r="3" fill="none" stroke="{INK}" stroke-width="1.4"/>')
-L((728, 478), (740, 500)); L((720, 507), (720, 515)); gnd(720, 515)
-T(748, 482, "SW1", 12, "start", 700, BOX); T(748, 497, "tátil 6×3×5", 10, "start", col=MUT)
+# LED interno no GPIO8
 p8 = pin(ux0, 440, "L", "GPIO8"); T(p8 - 6, 440, "LED azul (na placa)", 9, "end", col=MUT)
 
 # ---------------- notas e carimbo ----------------
 T(40, 36, "keychan — esquema elétrico", 18, "start", 700)
-T(40, 58, "Pull-up do SW1 interno (INPUT_PULLUP). Luz de fundo da tela por PWM no GPIO3. Rede GND única.", 11, "start", col=MUT)
-notes = ["1. Sem diodo entre +5V e o VBUS de J1: com BT1 ligada, NUNCA use J1. Carga só por J2; firmware pelo WiFi.",
+T(40, 58, "Sem botões: liga ao conectar a bateria. Luz de fundo da tela por PWM no GPIO3. Rede GND única.", 11, "start", col=MUT)
+notes = ["1. D1 isola o VBUS de J1 da bateria: J1 pode ser usado com BT1 ligada, mas só J2 carrega BT1.",
          "2. U3 é alimentada pelo +3V3 de U1 (nunca pelo +5V).",
          "3. Pinagem definida em firmware/src/config.h."]
 for i, n in enumerate(notes):
-    T(40, 545 + 18 * i, n, 11, "start", 600 if i == 0 else 400, PWR if i == 0 else INK)
+    T(40, 545 + 18 * i, n, 11, "start", 400)
 y = H - 52
 o.append(f'<rect x="30" y="{y}" width="{W-60}" height="34" fill="none" stroke="{INK}"/>')
 for t, x in (("keychan", 30), ("esquema elétrico", 230), ("designadores = BOM do README", 480), ("folha 1/1", 820)):

@@ -46,7 +46,7 @@
       "model": true
     },
     {
-      "name": "d40",
+      "name": "d36",
       "expr": "4.2",
       "unit": "mm",
       "model": true
@@ -2099,408 +2099,10 @@
     },
     {
       "id": 16,
-      "name": "Lingueta botao",
-      "suppressed": false,
-      "param_names": [
-        "d22"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "YZ"
-        },
-        "distance": "16.4"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [4.4, 6.3],
-            "fixed": false
-          },
-          {
-            "id": "p2",
-            "pos": [5.0, 6.3],
-            "fixed": false
-          },
-          {
-            "id": "p3",
-            "pos": [5.0, 14.9],
-            "fixed": false
-          },
-          {
-            "id": "p4",
-            "pos": [4.4, 14.9],
-            "fixed": false
-          },
-          {
-            "id": "p5",
-            "pos": [11.0, 6.3],
-            "fixed": false
-          },
-          {
-            "id": "p6",
-            "pos": [11.6, 6.3],
-            "fixed": false
-          },
-          {
-            "id": "p7",
-            "pos": [11.6, 14.9],
-            "fixed": false
-          },
-          {
-            "id": "p8",
-            "pos": [11.0, 14.9],
-            "fixed": false
-          },
-          {
-            "id": "p9",
-            "pos": [5.0, 6.3],
-            "fixed": false
-          },
-          {
-            "id": "p10",
-            "pos": [11.0, 6.3],
-            "fixed": false
-          },
-          {
-            "id": "p11",
-            "pos": [11.0, 6.9],
-            "fixed": false
-          },
-          {
-            "id": "p12",
-            "pos": [5.0, 6.9],
-            "fixed": false
-          }
-        ],
-        "curves": [
-          {
-            "id": "l1",
-            "type": "line",
-            "a": 1,
-            "b": 2,
-            "construction": false
-          },
-          {
-            "id": "l2",
-            "type": "line",
-            "a": 2,
-            "b": 3,
-            "construction": false
-          },
-          {
-            "id": "l3",
-            "type": "line",
-            "a": 3,
-            "b": 4,
-            "construction": false
-          },
-          {
-            "id": "l4",
-            "type": "line",
-            "a": 4,
-            "b": 1,
-            "construction": false
-          },
-          {
-            "id": "l5",
-            "type": "line",
-            "a": 5,
-            "b": 6,
-            "construction": false
-          },
-          {
-            "id": "l6",
-            "type": "line",
-            "a": 6,
-            "b": 7,
-            "construction": false
-          },
-          {
-            "id": "l7",
-            "type": "line",
-            "a": 7,
-            "b": 8,
-            "construction": false
-          },
-          {
-            "id": "l8",
-            "type": "line",
-            "a": 8,
-            "b": 5,
-            "construction": false
-          },
-          {
-            "id": "l9",
-            "type": "line",
-            "a": 9,
-            "b": 10,
-            "construction": false
-          },
-          {
-            "id": "l10",
-            "type": "line",
-            "a": 10,
-            "b": 11,
-            "construction": false
-          },
-          {
-            "id": "l11",
-            "type": "line",
-            "a": 11,
-            "b": 12,
-            "construction": false
-          },
-          {
-            "id": "l12",
-            "type": "line",
-            "a": 12,
-            "b": 9,
-            "construction": false
-          }
-        ],
-        "constraints": [
-          {
-            "id": "k1",
-            "type": "horizontal",
-            "l": 0
-          },
-          {
-            "id": "k2",
-            "type": "horizontal",
-            "l": 2
-          },
-          {
-            "id": "k3",
-            "type": "vertical",
-            "l": 1
-          },
-          {
-            "id": "k4",
-            "type": "vertical",
-            "l": 3
-          },
-          {
-            "id": "k5",
-            "type": "horizontal",
-            "l": 4
-          },
-          {
-            "id": "k6",
-            "type": "horizontal",
-            "l": 6
-          },
-          {
-            "id": "k7",
-            "type": "vertical",
-            "l": 5
-          },
-          {
-            "id": "k8",
-            "type": "vertical",
-            "l": 7
-          },
-          {
-            "id": "k9",
-            "type": "horizontal",
-            "l": 8
-          },
-          {
-            "id": "k10",
-            "type": "horizontal",
-            "l": 10
-          },
-          {
-            "id": "k11",
-            "type": "vertical",
-            "l": 9
-          },
-          {
-            "id": "k12",
-            "type": "vertical",
-            "l": 11
-          },
-          {
-            "id": "k13",
-            "type": "coincident",
-            "p": 2,
-            "q": 9
-          },
-          {
-            "id": "k14",
-            "type": "coincident",
-            "p": 5,
-            "q": 10
-          }
-        ],
-        "counters": {
-          "k": 14,
-          "l": 12,
-          "p": 12
-        }
-      }
-    },
-    {
-      "id": 17,
-      "name": "Lingueta botao",
-      "suppressed": false,
-      "param_names": [
-        "d23"
-      ],
-      "type": "extrude",
-      "sketch": 16,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "4",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
-      "operation": "cut",
-      "targets": [
-        "Frente"
-      ]
-    },
-    {
-      "id": 18,
-      "name": "Pino lingueta",
-      "suppressed": false,
-      "param_names": [
-        "d24"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "YZ"
-        },
-        "distance": "16.799999999999997"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [7.0, 9.4],
-            "fixed": false
-          },
-          {
-            "id": "p2",
-            "pos": [9.0, 9.4],
-            "fixed": false
-          },
-          {
-            "id": "p3",
-            "pos": [9.0, 11.4],
-            "fixed": false
-          },
-          {
-            "id": "p4",
-            "pos": [7.0, 11.4],
-            "fixed": false
-          }
-        ],
-        "curves": [
-          {
-            "id": "l1",
-            "type": "line",
-            "a": 1,
-            "b": 2,
-            "construction": false
-          },
-          {
-            "id": "l2",
-            "type": "line",
-            "a": 2,
-            "b": 3,
-            "construction": false
-          },
-          {
-            "id": "l3",
-            "type": "line",
-            "a": 3,
-            "b": 4,
-            "construction": false
-          },
-          {
-            "id": "l4",
-            "type": "line",
-            "a": 4,
-            "b": 1,
-            "construction": false
-          }
-        ],
-        "constraints": [
-          {
-            "id": "k1",
-            "type": "horizontal",
-            "l": 0
-          },
-          {
-            "id": "k2",
-            "type": "horizontal",
-            "l": 2
-          },
-          {
-            "id": "k3",
-            "type": "vertical",
-            "l": 1
-          },
-          {
-            "id": "k4",
-            "type": "vertical",
-            "l": 3
-          }
-        ],
-        "counters": {
-          "k": 4,
-          "l": 4,
-          "p": 4
-        }
-      }
-    },
-    {
-      "id": 19,
-      "name": "Pino lingueta",
-      "suppressed": false,
-      "param_names": [
-        "d25"
-      ],
-      "type": "extrude",
-      "sketch": 18,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "0.75",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
-      "operation": "join",
-      "targets": [
-        "Frente"
-      ]
-    },
-    {
-      "id": 20,
       "name": "Ranhura baixo",
       "suppressed": false,
       "param_names": [
-        "d26"
+        "d22"
       ],
       "type": "sketch",
       "plane": {
@@ -2599,14 +2201,14 @@
       }
     },
     {
-      "id": 21,
+      "id": 17,
       "name": "Ranhura baixo",
       "suppressed": false,
       "param_names": [
-        "d27"
+        "d23"
       ],
       "type": "extrude",
-      "sketch": 20,
+      "sketch": 16,
       "profiles": {
         "type": "all"
       },
@@ -2621,11 +2223,11 @@
       ]
     },
     {
-      "id": 22,
+      "id": 18,
       "name": "Ranhura cima",
       "suppressed": false,
       "param_names": [
-        "d28"
+        "d24"
       ],
       "type": "sketch",
       "plane": {
@@ -2724,14 +2326,14 @@
       }
     },
     {
-      "id": 23,
+      "id": 19,
       "name": "Ranhura cima",
       "suppressed": false,
       "param_names": [
-        "d29"
+        "d25"
       ],
       "type": "extrude",
-      "sketch": 22,
+      "sketch": 18,
       "profiles": {
         "type": "all"
       },
@@ -2746,11 +2348,11 @@
       ]
     },
     {
-      "id": 24,
+      "id": 20,
       "name": "Entalhe abrir",
       "suppressed": false,
       "param_names": [
-        "d30"
+        "d26"
       ],
       "type": "sketch",
       "plane": {
@@ -2849,14 +2451,14 @@
       }
     },
     {
-      "id": 25,
+      "id": 21,
       "name": "Entalhe abrir",
       "suppressed": false,
       "param_names": [
-        "d31"
+        "d27"
       ],
       "type": "extrude",
-      "sketch": 24,
+      "sketch": 20,
       "profiles": {
         "type": "all"
       },
@@ -2871,11 +2473,11 @@
       ]
     },
     {
-      "id": 26,
+      "id": 22,
       "name": "Colunas placa",
       "suppressed": false,
       "param_names": [
-        "d32"
+        "d28"
       ],
       "type": "sketch",
       "plane": {
@@ -3110,14 +2712,14 @@
       }
     },
     {
-      "id": 27,
+      "id": 23,
       "name": "Colunas placa",
       "suppressed": false,
       "param_names": [
-        "d33"
+        "d29"
       ],
       "type": "extrude",
-      "sketch": 26,
+      "sketch": 22,
       "profiles": {
         "type": "all"
       },
@@ -3132,11 +2734,11 @@
       ]
     },
     {
-      "id": 28,
+      "id": 24,
       "name": "Alca base",
       "suppressed": false,
       "param_names": [
-        "d34"
+        "d30"
       ],
       "type": "sketch",
       "plane": {
@@ -3235,14 +2837,14 @@
       }
     },
     {
-      "id": 29,
+      "id": 25,
       "name": "Alca base",
       "suppressed": false,
       "param_names": [
-        "d35"
+        "d31"
       ],
       "type": "extrude",
-      "sketch": 28,
+      "sketch": 24,
       "profiles": {
         "type": "all"
       },
@@ -3257,11 +2859,11 @@
       ]
     },
     {
-      "id": 30,
+      "id": 26,
       "name": "Alca aro",
       "suppressed": false,
       "param_names": [
-        "d36"
+        "d32"
       ],
       "type": "sketch",
       "plane": {
@@ -3301,14 +2903,14 @@
       }
     },
     {
-      "id": 31,
+      "id": 27,
       "name": "Alca aro",
       "suppressed": false,
       "param_names": [
-        "d37"
+        "d33"
       ],
       "type": "extrude",
-      "sketch": 30,
+      "sketch": 26,
       "profiles": {
         "type": "all"
       },
@@ -3323,11 +2925,11 @@
       ]
     },
     {
-      "id": 32,
+      "id": 28,
       "name": "Alca furo",
       "suppressed": false,
       "param_names": [
-        "d38"
+        "d34"
       ],
       "type": "sketch",
       "plane": {
@@ -3367,14 +2969,14 @@
       }
     },
     {
-      "id": 33,
+      "id": 29,
       "name": "Alca furo",
       "suppressed": false,
       "param_names": [
-        "d39"
+        "d35"
       ],
       "type": "extrude",
-      "sketch": 32,
+      "sketch": 28,
       "profiles": {
         "type": "all"
       },
@@ -3389,7 +2991,7 @@
       ]
     },
     {
-      "id": 34,
+      "id": 30,
       "name": "Tampa",
       "suppressed": false,
       "type": "sketch",
@@ -3577,7 +3179,7 @@
             "type": "radius",
             "c": 4,
             "value": 4.2,
-            "param": "d40"
+            "param": "d36"
           },
           {
             "id": "k8",
@@ -3649,17 +3251,17 @@
       }
     },
     {
-      "id": 35,
+      "id": 31,
       "name": "Tampa",
       "suppressed": false,
       "body_names": [
         "Tampa"
       ],
       "param_names": [
-        "d41"
+        "d37"
       ],
       "type": "extrude",
-      "sketch": 34,
+      "sketch": 30,
       "profiles": {
         "type": "all"
       },
@@ -3671,11 +3273,11 @@
       "operation": "new_body"
     },
     {
-      "id": 36,
+      "id": 32,
       "name": "Fillet3",
       "suppressed": false,
       "param_names": [
-        "d42"
+        "d38"
       ],
       "edge_refs": [
         {
@@ -3685,7 +3287,7 @@
         }
       ],
       "edge_names": [
-        "F35:side:l1|F35:start"
+        "F31:side:l1|F31:start"
       ],
       "type": "fillet",
       "edges": [
@@ -3696,11 +3298,11 @@
       "turn": "auto"
     },
     {
-      "id": 37,
+      "id": 33,
       "name": "Abas encaixe",
       "suppressed": false,
       "param_names": [
-        "d43"
+        "d39"
       ],
       "type": "sketch",
       "plane": {
@@ -3867,14 +3469,14 @@
       }
     },
     {
-      "id": 38,
+      "id": 34,
       "name": "Abas encaixe",
       "suppressed": false,
       "param_names": [
-        "d44"
+        "d40"
       ],
       "type": "extrude",
-      "sketch": 37,
+      "sketch": 33,
       "profiles": {
         "type": "all"
       },
@@ -3889,11 +3491,11 @@
       ]
     },
     {
-      "id": 39,
+      "id": 35,
       "name": "Friso cima",
       "suppressed": false,
       "param_names": [
-        "d45"
+        "d41"
       ],
       "type": "sketch",
       "plane": {
@@ -3992,14 +3594,14 @@
       }
     },
     {
-      "id": 40,
+      "id": 36,
       "name": "Friso cima",
       "suppressed": false,
       "param_names": [
-        "d46"
+        "d42"
       ],
       "type": "extrude",
-      "sketch": 39,
+      "sketch": 35,
       "profiles": {
         "type": "all"
       },
@@ -4014,11 +3616,11 @@
       ]
     },
     {
-      "id": 41,
+      "id": 37,
       "name": "Friso baixo",
       "suppressed": false,
       "param_names": [
-        "d47"
+        "d43"
       ],
       "type": "sketch",
       "plane": {
@@ -4117,14 +3719,14 @@
       }
     },
     {
-      "id": 42,
+      "id": 38,
       "name": "Friso baixo",
       "suppressed": false,
       "param_names": [
-        "d48"
+        "d44"
       ],
       "type": "extrude",
-      "sketch": 41,
+      "sketch": 37,
       "profiles": {
         "type": "all"
       },
@@ -4139,6 +3741,6 @@
       ]
     }
   ],
-  "next_id": 43,
+  "next_id": 39,
   "next_component_color_index": 0
 }

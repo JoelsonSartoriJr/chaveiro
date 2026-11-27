@@ -19,7 +19,6 @@ DISP = (31.5, 39.0, 6.0)       # tela Waveshare 1.69": PCB 31.5x39; vidro até a
 ESP = (18.0, 22.5)             # ESP32-C3 Super Mini
 TP = (17.0, 27.6)              # TP4056 USB-C
 BOARDS_T = 4.4                 # placa + USB-C (componentes virados para a tela)
-BTN = (6.0, 3.0, 5.0)          # botão tátil 3x6x5 (comprimento, espessura, altura com haste)
 PERF = (33.0, 50.8, 1.6)       # placa perfurada cortada com 13 x 20 furos (passo 2,54)
 PERF_GAP = 0.3                 # módulos rente à placa
 BACK_CLR = 1.2                 # pontas de solda + fita isolante atrás da placa
@@ -37,9 +36,6 @@ TP_Y0 = -IH/2 + 0.15           # TP4056 embaixo (USB-C para baixo)
 TP_Y1 = TP_Y0 + TP[1] + 0.4
 ESP_Y1 = IH/2 - 0.15           # ESP32 em cima (USB-C para cima)
 ESP_Y0 = ESP_Y1 - ESP[1] - 0.4
-BTN_Y = 8.0                    # botão na lateral +X (esquerda olhando de frente), ao lado do ESP32
-BTN_Z = Z_PF - BTN[1]/2          # botão deitado na placa perfurada
-BTN_TIP = IW/2 - 0.75          # ponta da haste
 LIP_H = 2.5
 RIDGE_Z = D + LID - (LID + LIP_H/2)
 
@@ -56,11 +52,6 @@ body_join("XY", FRONT, moldura, 3.0, "Frente", "Moldura tela")
 usb = lambda: rr(0, -USB_Z, 9.4, 3.6, 1.7)                  # XZ: y do esboço = -Z
 body_cut("XZ", -(OH/2+1), usb, 3, "Frente", "USB-C carregar (TP4056)")
 body_cut("XZ", OH/2-2, usb, 3, "Frente", "USB-C programar (ESP32)")
-def lingueta():                                              # U recortado: dobradiça do lado de trás
-    y0, y1, z0, z1 = BTN_Y-3, BTN_Y+3, BTN_Z-3.5, BTN_Z+4.5
-    rect(y0-0.6, z0-0.6, y0, z1); rect(y1, z0-0.6, y1+0.6, z1); rect(y0, z0-0.6, y1, z0)
-body_cut("YZ", IW/2-1, lingueta, 4, "Frente", "Lingueta botao")
-body_join("YZ", BTN_TIP+0.15, lambda: rect(BTN_Y-1, BTN_Z-1, BTN_Y+1, BTN_Z+1), IW/2-BTN_TIP, "Frente", "Pino lingueta")
 ranhura = lambda: rect(-10, -(RIDGE_Z+0.7), 10, -(RIDGE_Z-0.7))
 body_cut("XZ", -(IH/2+0.6), ranhura, 0.6, "Frente", "Ranhura baixo")
 body_cut("XZ", IH/2, ranhura, 0.6, "Frente", "Ranhura cima")

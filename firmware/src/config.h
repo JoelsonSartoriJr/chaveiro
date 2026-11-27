@@ -9,7 +9,6 @@ constexpr uint8_t PIN_TFT_CS   = 7;   // CS   (fio amarelo)
 constexpr uint8_t PIN_TFT_DC   = 1;   // DC   (fio azul)
 constexpr uint8_t PIN_TFT_RST  = 0;   // RST  (fio vermelho)
 constexpr uint8_t PIN_TFT_BL   = 3;   // BL   (fio cinza) — brilho por PWM
-constexpr uint8_t PIN_BTN      = 5;   // botão para o GND: segurar = desliga, apertar = liga
 constexpr uint8_t PIN_LED      = 8;   // LED azul da placa (ativo em nível baixo)
 
 // ---------------------------- Tela ----------------------------
@@ -39,5 +38,4 @@ constexpr uint16_t SCREEN_W = 240, SCREEN_H = 280;
 #endif
 
 // ---------------------------- Outros ----------------------------
-constexpr uint32_t HOLD_OFF_MS = 1500;   // tempo segurando o botão para desligar
 constexpr uint8_t  BRIGHTNESS_DEFAULT = 200;

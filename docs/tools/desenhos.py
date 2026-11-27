@@ -22,7 +22,7 @@ globals().update({k: v for k, v in M.items() if k.isupper() or k in ("D",)})
 for lit in ("LX, LY, LR = 12.0, OH/2+2.8, 3.6", "rr(0, 0, 28.8, 33.6, 4)", "rr(0, -USB_Z, 9.4, 3.6, 1.7)",
             "DISP[0]+2.2", "DISP[0]+0.6", "rect(-6, D-1.3, 6, D+1)", "rect(X-11, ye-0.8, X+11, ye)",
             "rect(-10, -(RIDGE_Z+0.7), 10, -(RIDGE_Z-0.7))", "rect(X-9, -(rz+0.5), X+9, -(rz-0.5))",
-            "a-2.5, b-2.5, a+0.5, b+0.5", "radius=1.7", "BTN_Y-3, BTN_Y+3, BTN_Z-3.5, BTN_Z+4.5",
+            "a-2.5, b-2.5, a+0.5, b+0.5", "radius=1.7",
             "solid.fillet\", edges=[[0, -OH/2, 0]], radius=1.5"):
     assert lit in SRC, f"gen_case.py mudou: não achei  {lit}"
 LX, LR = 12.0, 3.6
@@ -36,9 +36,6 @@ YE = IH / 2 - FIT                   # face externa das abas da tampa
 TAB_W, TAB_T, FRISO_W, FRISO_T = 22.0, 0.8, 18.0, 0.55
 GRV_W, GRV_H, GRV_D = 20.0, 1.4, 0.6    # ranhura na parede
 NOTCH_W = 12.0
-LZ0, LZ1 = BTN_Z - 3.5, BTN_Z + 4.5      # lingueta (Z)
-LY0, LY1 = BTN_Y - 3, BTN_Y + 3          # lingueta (Y)
-SLOT = 0.6
 PITCH = 2.54
 
 INK, INK2, PUR = "#2c2c2a", "#5F5E5A", "#534AB7"
@@ -222,21 +219,12 @@ def folha1():
     lt.rect(0, -OH / 2, D, OH / 2, 1.0)
     lt.rect(D, -OH / 2, TOT, OH / 2, 0.5, f'fill="#CFC6F2" stroke="{PUR}" stroke-width="1.6"')
     lt.rect(0.1, OH / 2 - 0.9, 3.9, OH / 2 + 0.5, 0, f'fill="{BODY}" stroke="none"')
-    dk = f'fill="{NAVY}" stroke="none"'
-    lt.rect(LZ0 - SLOT, LY0 - SLOT, LZ0, LY1 + SLOT, 0, dk)          # fenda de baixo (em Z)
-    lt.rect(LZ0 - SLOT, LY1, LZ1, LY1 + SLOT, 0, dk)
-    lt.rect(LZ0 - SLOT, LY0 - SLOT, LZ1, LY0, 0, dk)
-    lt.rect(BTN_Z - 1, BTN_Y - 1, BTN_Z + 1, BTN_Y + 1, 0, HID)
-    lt.cross(BTN_Z, BTN_Y)
     lt.line(-2, 0, TOT + 2, 0)
-    lt.text(BTN_Z + 0.5, BTN_Y + 6.2, "lingueta do botão", 10, col=PUR, w=600)
     lt.dim((0, -OH / 2), (D, -OH / 2), 24)
     lt.dim((D, -OH / 2), (TOT, -OH / 2), 24, fmt(LID), True)
     lt.dim((0, -OH / 2), (TOT, -OH / 2), 50, fmt(TOT) + " total")
     lt.dim((0, OH / 2), (0, LY + LR), 32, fmt(LY + LR - OH / 2) + " alça", True)
     lt.dim((0, LY + LR), (4, LY + LR), -14, "4 (espessura)", True)
-    lt.dim((0, -9), (BTN_Z, -9), 0, fmt(BTN_Z))
-    lt.dim((18, 0), (18, BTN_Y), 0, fmt(BTN_Y))
 
     # ---------------- TOPO ----------------
     tp.text(0, TOT, "TOPO", 13, w=700, dy=-46)
@@ -258,8 +246,7 @@ def folha1():
     notas = ["NOTAS",
              f"• Raio externo R{fmt(OR)}; interno R{fmt(IR)}; parede {fmt(WALL)}; frente {fmt(FRONT)}.",
              f"• Rasgos USB-C {fmt(USB[0])} × {fmt(USB[1])} (cantos R1,7), centro a {fmt(USB_Z)} da frente.",
-             f"• Lingueta do botão: {fmt(LY1-LY0)} de largura, centro em Y = +{fmt(BTN_Y)} e Z = {fmt(BTN_Z)}.",
-             "• Fendas em U de 0,6 mm; o pino de 2 × 2 mm (por dentro) aperta o botão.",
+             "• Sem botões: liga ao conectar a bateria.",
              f"• Alça: furo Ø{fmt(2*1.7)} na espessura de 4 mm, a {fmt(LY+LR-OH/2)} acima do corpo.",
              f"• Janela da tela {fmt(WIN[0])} × {fmt(WIN[1])} (R{fmt(WIN[2])}), centrada: 4,4 dos lados e {fmt((OH-WIN[1])/2)} em cima/embaixo.",
              "• Tolerância típica de impressão FDM: ±0,2 mm."]
@@ -323,16 +310,12 @@ def folha4():
     for i, nme in enumerate(["OUT+", "B+", "B−", "OUT−"]):
         x, y = v.p(tx0 + 1.8 + i * 4.4, ty0 + 1.4)
         v.f.text(x, y, nme, 8, "middle", 700, "#ffffff")
-    # botão
-    by = 17.4
-    v.rect(-0.25, by - BTN[0] / 2, -0.25 + BTN[2], by + BTN[0] / 2, 0.3, f'fill="#B4B2A9" stroke="{INK}" stroke-width="1.2"')
-    v.text(2.3, by, "SW1", 9, w=700)
     # pernas do TP4056 e furos da fiação
-    for nm, col_, row, cc, colr in (("P1 OUT+", "C", 10, 2, "#E24B4A"), ("P2 OUT−", "L", 11, 11, "#2c2c2a")):
+    for nm, col_, row, cc, colr in (("D1 OUT+", "C", 10, 2, "#E24B4A"), ("P2 OUT−", "L", 11, 11, "#2c2c2a")):
         x, y = v.p((cc + 0.5) * PITCH, (row - 0.5) * PITCH)
         f.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.6" fill="none" stroke="{colr}" stroke-width="2"/>')
     x, y = v.p(2.5 * PITCH, 9.5 * PITCH)
-    f.text(x - 10, y - 14, "C10 (OUT+)", 9, "end", 700, "#A32D2D")
+    f.text(x - 10, y - 14, "C10 (D1 faixa)", 9, "end", 700, "#A32D2D")
     x, y = v.p(11.5 * PITCH, 10.5 * PITCH)
     f.text(x + 10, y + 14, "L11 (OUT−)", 9, "start", 700, INK)
     # centro e cotas
@@ -343,7 +326,6 @@ def folha4():
     v.dim((cx - ESP[0] / 2, 5 * PITCH), (cx + ESP[0] / 2, 5 * PITCH), 0, fmt(ESP[0]), col="#ffffff")
     v.dim((tx0, ty0 + 17.5), (tx0 + TP[0], ty0 + 17.5), 0, fmt(TP[0]), col="#ffffff")
     v.dim((W - 2 * PITCH, 0), (W, 0), -26, "5,08", True)
-    v.dim((0, by - BTN[0] / 2), (0, by + BTN[0] / 2), -42, fmt(BTN[0]) + " botão")
     # posição vertical do ESP/TP
     # painel de texto
     px = 650
@@ -359,11 +341,7 @@ def folha4():
          ("", 400),
          (f"U2 TP4056 USB-C: {fmt(TP[1])} × {fmt(TP[0])}, colado com fita dupla face", 600),
          ("  USB-C rente à borda de BAIXO, centralizado", 400),
-         ("  pernas: OUT+ → C10 · OUT− → L11 (B+ e B− ficam livres)", 400),
-         ("", 400),
-         (f"SW1 botão tátil {fmt(BTN[0])} × {fmt(BTN[1])} × {fmt(BTN[2])}: deitado na borda ESQUERDA", 600),
-         ("  terminais em B6 e B9; a haste passa ~0,25 mm da borda", 400),
-         (f"  (centro a {fmt(by)} mm de cima = Y +{fmt(BTN_Y)} no case)", 400),
+         ("  OUT+ → D1 1N5819 → C10 · OUT− → L11 (B+ e B− livres)", 400),
          ("", 400),
          ("Canto de cima à DIREITA (2 × 2 furos = 5,08 × 5,08): cortado,", 600),
          ("  por ali descem os fios da bateria (o 4º canto do case é livre)", 400),
