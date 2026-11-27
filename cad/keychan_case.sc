@@ -5,49 +5,49 @@
   "params": [
     {
       "name": "d1",
-      "expr": "4.2",
+      "expr": "6",
       "unit": "mm",
       "model": true
     },
     {
-      "name": "d4",
-      "expr": "1.3",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d9",
-      "expr": "4",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d13",
-      "expr": "1.5",
-      "unit": "mm",
-      "model": true
-    },
-    {
-      "name": "d14",
+      "name": "d6",
       "expr": "1",
       "unit": "mm",
       "model": true
     },
     {
-      "name": "d17",
+      "name": "d9",
+      "expr": "1.3",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d12",
+      "expr": "4",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d16",
       "expr": "1.7",
       "unit": "mm",
       "model": true
     },
     {
-      "name": "d20",
+      "name": "d19",
       "expr": "1.7",
       "unit": "mm",
       "model": true
     },
     {
-      "name": "d36",
-      "expr": "4.2",
+      "name": "d35",
+      "expr": "6",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d40",
+      "expr": "1.3",
       "unit": "mm",
       "model": true
     }
@@ -71,62 +71,62 @@
           },
           {
             "id": "p5",
-            "pos": [-14.4, -26.9],
+            "pos": [-14.0, -28.0],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [-18.6, -22.699999999999996],
+            "pos": [-20.0, -22.0],
             "fixed": false
           },
           {
             "id": "a1.center",
-            "pos": [-14.400000000000002, -22.7],
+            "pos": [-14.0, -22.0],
             "fixed": false
           },
           {
             "id": "p7",
-            "pos": [14.4, -26.9],
+            "pos": [14.0, -28.0],
             "fixed": false
           },
           {
             "id": "p8",
-            "pos": [18.6, -22.699999999999996],
+            "pos": [20.0, -22.0],
             "fixed": false
           },
           {
             "id": "a2.center",
-            "pos": [14.400000000000002, -22.7],
+            "pos": [14.0, -22.0],
             "fixed": false
           },
           {
             "id": "p9",
-            "pos": [18.6, 22.699999999999996],
+            "pos": [20.0, 22.0],
             "fixed": false
           },
           {
             "id": "p10",
-            "pos": [14.4, 26.9],
+            "pos": [14.0, 28.0],
             "fixed": false
           },
           {
             "id": "a3.center",
-            "pos": [14.400000000000002, 22.7],
+            "pos": [14.0, 22.0],
             "fixed": false
           },
           {
             "id": "p11",
-            "pos": [-14.4, 26.9],
+            "pos": [-14.0, 28.0],
             "fixed": false
           },
           {
             "id": "p12",
-            "pos": [-18.6, 22.699999999999996],
+            "pos": [-20.0, 22.0],
             "fixed": false
           },
           {
             "id": "a4.center",
-            "pos": [-14.400000000000002, 22.7],
+            "pos": [-14.0, 22.0],
             "fixed": false
           },
           {
@@ -241,7 +241,7 @@
             "id": "k7",
             "type": "radius",
             "c": 4,
-            "value": 4.2,
+            "value": 6.0,
             "param": "d1"
           },
           {
@@ -329,7 +329,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "25.1",
+        "distance": "21.8",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -337,10 +337,60 @@
     },
     {
       "id": 3,
-      "name": "Interior",
+      "name": "Fillet1",
       "suppressed": false,
       "param_names": [
         "d3"
+      ],
+      "edge_refs": [
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-20.0, -28.0, 0.0],
+          "max": [20.0, 28.0, 21.800000000000008]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l1|F2:start"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, -28.0, 0.0]
+      ],
+      "radius": "3",
+      "body": "Frente",
+      "turn": "auto"
+    },
+    {
+      "id": 4,
+      "name": "Fillet2",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [-20.0, -28.0, 0.0],
+          "max": [20.0, 28.0, 21.800000000000008]
+        }
+      ],
+      "edge_names": [
+        "F2:side:l1|F2:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, -28.0, 21.8]
+      ],
+      "radius": "0.4",
+      "body": "Frente",
+      "turn": "auto"
+    },
+    {
+      "id": 5,
+      "name": "Bolso tela",
+      "suppressed": false,
+      "param_names": [
+        "d5"
       ],
       "type": "sketch",
       "plane": {
@@ -350,6 +400,295 @@
           "name": "XY"
         },
         "distance": "1.2"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p5",
+            "pos": [-15.05, -19.8],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [-16.05, -18.8],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [-15.05, -18.8],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [15.05, -19.8],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [16.05, -18.8],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [15.05, -18.8],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [16.05, 18.8],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [15.05, 19.8],
+            "fixed": false
+          },
+          {
+            "id": "a3.center",
+            "pos": [15.05, 18.8],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [-15.05, 19.8],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [-16.05, 18.8],
+            "fixed": false
+          },
+          {
+            "id": "a4.center",
+            "pos": [-15.05, 18.8],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [0.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 8,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 11,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 3,
+            "a": 2,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 9,
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 12,
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 3,
+            "b": 9,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "tangent",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "id": "k6",
+            "type": "tangent",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k7",
+            "type": "radius",
+            "c": 4,
+            "value": 1.0,
+            "param": "d6"
+          },
+          {
+            "id": "k8",
+            "type": "tangent",
+            "a": 0,
+            "b": 5
+          },
+          {
+            "id": "k9",
+            "type": "tangent",
+            "a": 1,
+            "b": 5
+          },
+          {
+            "id": "k10",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k11",
+            "type": "tangent",
+            "a": 1,
+            "b": 6
+          },
+          {
+            "id": "k12",
+            "type": "tangent",
+            "a": 2,
+            "b": 6
+          },
+          {
+            "id": "k13",
+            "type": "equal",
+            "a": 4,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "tangent",
+            "a": 2,
+            "b": 7
+          },
+          {
+            "id": "k15",
+            "type": "tangent",
+            "a": 3,
+            "b": 7
+          },
+          {
+            "id": "k16",
+            "type": "equal",
+            "a": 4,
+            "b": 7
+          },
+          {
+            "id": "k17",
+            "type": "midpoint",
+            "p": 13,
+            "l": 8
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 17,
+          "l": 5,
+          "p": 13
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Bolso tela",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "6",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Frente"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Interior",
+      "suppressed": false,
+      "param_names": [
+        "d8"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "7.2"
       },
       "sketch": {
         "points": [
@@ -531,7 +870,7 @@
             "type": "radius",
             "c": 4,
             "value": 1.3,
-            "param": "d4"
+            "param": "d9"
           },
           {
             "id": "k8",
@@ -603,19 +942,19 @@
       }
     },
     {
-      "id": 4,
+      "id": 8,
       "name": "Interior",
       "suppressed": false,
       "param_names": [
-        "d5"
+        "d10"
       ],
       "type": "extrude",
-      "sketch": 3,
+      "sketch": 7,
       "profiles": {
         "type": "all"
       },
       "extent": {
-        "distance": "25.1",
+        "distance": "21.8",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -625,61 +964,11 @@
       ]
     },
     {
-      "id": 5,
-      "name": "Fillet1",
-      "suppressed": false,
-      "param_names": [
-        "d6"
-      ],
-      "edge_refs": [
-        {
-          "dir": [1.0, 0.0, 0.0],
-          "min": [-18.6, -26.9, 0.0],
-          "max": [18.6, 26.9, 25.100000000000005]
-        }
-      ],
-      "edge_names": [
-        "F2:side:l1|F2:start"
-      ],
-      "type": "fillet",
-      "edges": [
-        [0.0, -26.9, 0.0]
-      ],
-      "radius": "1.5",
-      "body": "Frente",
-      "turn": "auto"
-    },
-    {
-      "id": 6,
-      "name": "Fillet2",
-      "suppressed": false,
-      "param_names": [
-        "d7"
-      ],
-      "edge_refs": [
-        {
-          "dir": [1.0, 0.0, 0.0],
-          "min": [-18.6, -26.9, -2.2204460492503186e-15],
-          "max": [18.6, 26.9, 25.100000000000005]
-        }
-      ],
-      "edge_names": [
-        "F2:side:l1|F2:top"
-      ],
-      "type": "fillet",
-      "edges": [
-        [0.0, -26.9, 25.1]
-      ],
-      "radius": "0.4",
-      "body": "Frente",
-      "turn": "auto"
-    },
-    {
-      "id": 7,
+      "id": 9,
       "name": "Janela tela",
       "suppressed": false,
       "param_names": [
-        "d8"
+        "d11"
       ],
       "type": "sketch",
       "plane": {
@@ -870,7 +1159,7 @@
             "type": "radius",
             "c": 4,
             "value": 4.0,
-            "param": "d9"
+            "param": "d12"
           },
           {
             "id": "k8",
@@ -942,14 +1231,14 @@
       }
     },
     {
-      "id": 8,
+      "id": 10,
       "name": "Janela tela",
       "suppressed": false,
       "param_names": [
-        "d10"
+        "d13"
       ],
       "type": "extrude",
-      "sketch": 7,
+      "sketch": 9,
       "profiles": {
         "type": "all"
       },
@@ -964,567 +1253,35 @@
       ]
     },
     {
-      "id": 9,
+      "id": 11,
       "name": "Chamfer1",
       "suppressed": false,
       "param_names": [
-        "d11"
+        "d14"
       ],
       "edge_refs": [
         {
           "dir": [-1.0, 0.0, 0.0],
-          "min": [-18.60000000000001, -26.900000000000002, -2.2204460492503186e-15],
-          "max": [18.6, 26.9, 25.100000000000005]
+          "min": [-20.000000000000004, -28.0, 0.0],
+          "max": [20.000000000000004, 28.0, 21.80000000000001]
         }
       ],
       "edge_names": [
-        "F2:start|F8:side:l1"
+        "F10:side:l1|F2:start"
       ],
       "type": "chamfer",
       "edges": [
         [0.0, -16.8, 0.0]
       ],
-      "distance": "0.5",
+      "distance": "0.8",
       "body": "Frente"
-    },
-    {
-      "id": 10,
-      "name": "Moldura tela",
-      "suppressed": false,
-      "param_names": [
-        "d12"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "XY"
-        },
-        "distance": "1.2"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p5",
-            "pos": [-15.350000000000001, -20.6],
-            "fixed": false
-          },
-          {
-            "id": "p6",
-            "pos": [-16.85, -19.1],
-            "fixed": false
-          },
-          {
-            "id": "a1.center",
-            "pos": [-15.350000000000001, -19.1],
-            "fixed": false
-          },
-          {
-            "id": "p7",
-            "pos": [15.350000000000001, -20.6],
-            "fixed": false
-          },
-          {
-            "id": "p8",
-            "pos": [16.85, -19.1],
-            "fixed": false
-          },
-          {
-            "id": "a2.center",
-            "pos": [15.350000000000001, -19.1],
-            "fixed": false
-          },
-          {
-            "id": "p9",
-            "pos": [16.85, 19.1],
-            "fixed": false
-          },
-          {
-            "id": "p10",
-            "pos": [15.350000000000001, 20.6],
-            "fixed": false
-          },
-          {
-            "id": "a3.center",
-            "pos": [15.350000000000001, 19.1],
-            "fixed": false
-          },
-          {
-            "id": "p11",
-            "pos": [-15.350000000000001, 20.6],
-            "fixed": false
-          },
-          {
-            "id": "p12",
-            "pos": [-16.85, 19.1],
-            "fixed": false
-          },
-          {
-            "id": "a4.center",
-            "pos": [-15.350000000000001, 19.1],
-            "fixed": false
-          },
-          {
-            "id": "p13",
-            "pos": [0.0, 0.0],
-            "fixed": false
-          },
-          {
-            "id": "p18",
-            "pos": [-15.05, -19.8],
-            "fixed": false
-          },
-          {
-            "id": "p19",
-            "pos": [-16.05, -18.8],
-            "fixed": false
-          },
-          {
-            "id": "a5.center",
-            "pos": [-15.05, -18.8],
-            "fixed": false
-          },
-          {
-            "id": "p20",
-            "pos": [15.05, -19.8],
-            "fixed": false
-          },
-          {
-            "id": "p21",
-            "pos": [16.05, -18.8],
-            "fixed": false
-          },
-          {
-            "id": "a6.center",
-            "pos": [15.05, -18.8],
-            "fixed": false
-          },
-          {
-            "id": "p22",
-            "pos": [16.05, 18.8],
-            "fixed": false
-          },
-          {
-            "id": "p23",
-            "pos": [15.05, 19.8],
-            "fixed": false
-          },
-          {
-            "id": "a7.center",
-            "pos": [15.05, 18.8],
-            "fixed": false
-          },
-          {
-            "id": "p24",
-            "pos": [-15.05, 19.8],
-            "fixed": false
-          },
-          {
-            "id": "p25",
-            "pos": [-16.05, 18.8],
-            "fixed": false
-          },
-          {
-            "id": "a8.center",
-            "pos": [-15.05, 18.8],
-            "fixed": false
-          },
-          {
-            "id": "p26",
-            "pos": [0.0, 0.0],
-            "fixed": false
-          }
-        ],
-        "curves": [
-          {
-            "id": "l1",
-            "type": "line",
-            "a": 1,
-            "b": 4,
-            "construction": false
-          },
-          {
-            "id": "l2",
-            "type": "line",
-            "a": 5,
-            "b": 7,
-            "construction": false
-          },
-          {
-            "id": "l3",
-            "type": "line",
-            "a": 8,
-            "b": 10,
-            "construction": false
-          },
-          {
-            "id": "l4",
-            "type": "line",
-            "a": 11,
-            "b": 2,
-            "construction": false
-          },
-          {
-            "id": "a1",
-            "type": "arc",
-            "c": 3,
-            "a": 2,
-            "b": 1,
-            "construction": false
-          },
-          {
-            "id": "a2",
-            "type": "arc",
-            "c": 6,
-            "a": 4,
-            "b": 5,
-            "construction": false
-          },
-          {
-            "id": "a3",
-            "type": "arc",
-            "c": 9,
-            "a": 7,
-            "b": 8,
-            "construction": false
-          },
-          {
-            "id": "a4",
-            "type": "arc",
-            "c": 12,
-            "a": 10,
-            "b": 11,
-            "construction": false
-          },
-          {
-            "id": "l5",
-            "type": "line",
-            "a": 3,
-            "b": 9,
-            "construction": true
-          },
-          {
-            "id": "l6",
-            "type": "line",
-            "a": 14,
-            "b": 17,
-            "construction": false
-          },
-          {
-            "id": "l7",
-            "type": "line",
-            "a": 18,
-            "b": 20,
-            "construction": false
-          },
-          {
-            "id": "l8",
-            "type": "line",
-            "a": 21,
-            "b": 23,
-            "construction": false
-          },
-          {
-            "id": "l9",
-            "type": "line",
-            "a": 24,
-            "b": 15,
-            "construction": false
-          },
-          {
-            "id": "a5",
-            "type": "arc",
-            "c": 16,
-            "a": 15,
-            "b": 14,
-            "construction": false
-          },
-          {
-            "id": "a6",
-            "type": "arc",
-            "c": 19,
-            "a": 17,
-            "b": 18,
-            "construction": false
-          },
-          {
-            "id": "a7",
-            "type": "arc",
-            "c": 22,
-            "a": 20,
-            "b": 21,
-            "construction": false
-          },
-          {
-            "id": "a8",
-            "type": "arc",
-            "c": 25,
-            "a": 23,
-            "b": 24,
-            "construction": false
-          },
-          {
-            "id": "l10",
-            "type": "line",
-            "a": 16,
-            "b": 22,
-            "construction": true
-          }
-        ],
-        "constraints": [
-          {
-            "id": "k1",
-            "type": "horizontal",
-            "l": 0
-          },
-          {
-            "id": "k2",
-            "type": "horizontal",
-            "l": 2
-          },
-          {
-            "id": "k3",
-            "type": "vertical",
-            "l": 1
-          },
-          {
-            "id": "k4",
-            "type": "vertical",
-            "l": 3
-          },
-          {
-            "id": "k5",
-            "type": "tangent",
-            "a": 0,
-            "b": 4
-          },
-          {
-            "id": "k6",
-            "type": "tangent",
-            "a": 3,
-            "b": 4
-          },
-          {
-            "id": "k7",
-            "type": "radius",
-            "c": 4,
-            "value": 1.5,
-            "param": "d13"
-          },
-          {
-            "id": "k8",
-            "type": "tangent",
-            "a": 0,
-            "b": 5
-          },
-          {
-            "id": "k9",
-            "type": "tangent",
-            "a": 1,
-            "b": 5
-          },
-          {
-            "id": "k10",
-            "type": "equal",
-            "a": 4,
-            "b": 5
-          },
-          {
-            "id": "k11",
-            "type": "tangent",
-            "a": 1,
-            "b": 6
-          },
-          {
-            "id": "k12",
-            "type": "tangent",
-            "a": 2,
-            "b": 6
-          },
-          {
-            "id": "k13",
-            "type": "equal",
-            "a": 4,
-            "b": 6
-          },
-          {
-            "id": "k14",
-            "type": "tangent",
-            "a": 2,
-            "b": 7
-          },
-          {
-            "id": "k15",
-            "type": "tangent",
-            "a": 3,
-            "b": 7
-          },
-          {
-            "id": "k16",
-            "type": "equal",
-            "a": 4,
-            "b": 7
-          },
-          {
-            "id": "k17",
-            "type": "midpoint",
-            "p": 13,
-            "l": 8
-          },
-          {
-            "id": "k18",
-            "type": "horizontal",
-            "l": 9
-          },
-          {
-            "id": "k19",
-            "type": "horizontal",
-            "l": 11
-          },
-          {
-            "id": "k20",
-            "type": "vertical",
-            "l": 10
-          },
-          {
-            "id": "k21",
-            "type": "vertical",
-            "l": 12
-          },
-          {
-            "id": "k22",
-            "type": "tangent",
-            "a": 9,
-            "b": 13
-          },
-          {
-            "id": "k23",
-            "type": "tangent",
-            "a": 12,
-            "b": 13
-          },
-          {
-            "id": "k24",
-            "type": "radius",
-            "c": 13,
-            "value": 1.0,
-            "param": "d14"
-          },
-          {
-            "id": "k25",
-            "type": "tangent",
-            "a": 9,
-            "b": 14
-          },
-          {
-            "id": "k26",
-            "type": "tangent",
-            "a": 10,
-            "b": 14
-          },
-          {
-            "id": "k27",
-            "type": "equal",
-            "a": 13,
-            "b": 14
-          },
-          {
-            "id": "k28",
-            "type": "tangent",
-            "a": 10,
-            "b": 15
-          },
-          {
-            "id": "k29",
-            "type": "tangent",
-            "a": 11,
-            "b": 15
-          },
-          {
-            "id": "k30",
-            "type": "equal",
-            "a": 13,
-            "b": 15
-          },
-          {
-            "id": "k31",
-            "type": "tangent",
-            "a": 11,
-            "b": 16
-          },
-          {
-            "id": "k32",
-            "type": "tangent",
-            "a": 12,
-            "b": 16
-          },
-          {
-            "id": "k33",
-            "type": "equal",
-            "a": 13,
-            "b": 16
-          },
-          {
-            "id": "k34",
-            "type": "midpoint",
-            "p": 26,
-            "l": 17
-          }
-        ],
-        "counters": {
-          "a": 8,
-          "k": 34,
-          "l": 10,
-          "p": 26
-        }
-      }
-    },
-    {
-      "id": 11,
-      "name": "Moldura tela",
-      "suppressed": false,
-      "param_names": [
-        "d15"
-      ],
-      "type": "extrude",
-      "sketch": 10,
-      "profiles": {
-        "type": "curves",
-        "loops": [
-          [
-            "l1",
-            "a2",
-            "l2",
-            "a3",
-            "l3",
-            "a4",
-            "l4",
-            "a1"
-          ]
-        ]
-      },
-      "extent": {
-        "distance": "3",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
-      "operation": "join",
-      "targets": [
-        "Frente"
-      ]
     },
     {
       "id": 12,
       "name": "USB-C carregar (TP4056)",
       "suppressed": false,
       "param_names": [
-        "d16"
+        "d15"
       ],
       "type": "sketch",
       "plane": {
@@ -1533,7 +1290,7 @@
           "type": "origin",
           "name": "XZ"
         },
-        "distance": "-27.9"
+        "distance": "-29"
       },
       "sketch": {
         "points": [
@@ -1715,7 +1472,7 @@
             "type": "radius",
             "c": 4,
             "value": 1.7,
-            "param": "d17"
+            "param": "d16"
           },
           {
             "id": "k8",
@@ -1791,7 +1548,7 @@
       "name": "USB-C carregar (TP4056)",
       "suppressed": false,
       "param_names": [
-        "d18"
+        "d17"
       ],
       "type": "extrude",
       "sketch": 12,
@@ -1799,7 +1556,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "3",
+        "distance": "4.300000000000001",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -1813,7 +1570,7 @@
       "name": "USB-C programar (ESP32)",
       "suppressed": false,
       "param_names": [
-        "d19"
+        "d18"
       ],
       "type": "sketch",
       "plane": {
@@ -1822,7 +1579,7 @@
           "type": "origin",
           "name": "XZ"
         },
-        "distance": "24.9"
+        "distance": "24.7"
       },
       "sketch": {
         "points": [
@@ -2004,7 +1761,7 @@
             "type": "radius",
             "c": 4,
             "value": 1.7,
-            "param": "d20"
+            "param": "d19"
           },
           {
             "id": "k8",
@@ -2080,7 +1837,7 @@
       "name": "USB-C programar (ESP32)",
       "suppressed": false,
       "param_names": [
-        "d21"
+        "d20"
       ],
       "type": "extrude",
       "sketch": 14,
@@ -2088,7 +1845,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "3",
+        "distance": "4.300000000000001",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -2099,19 +1856,19 @@
     },
     {
       "id": 16,
-      "name": "Ranhura baixo",
+      "name": "Canal tampa",
       "suppressed": false,
       "param_names": [
-        "d22"
+        "d21"
       ],
       "type": "sketch",
       "plane": {
         "type": "offset",
         "base": {
           "type": "origin",
-          "name": "XZ"
+          "name": "XY"
         },
-        "distance": "-26.3"
+        "distance": "19.5"
       },
       "sketch": {
         "points": [
@@ -2122,22 +1879,82 @@
           },
           {
             "id": "p1",
-            "pos": [-10.0, -24.55],
+            "pos": [-11.5, 25.2],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [10.0, -24.55],
+            "pos": [11.5, 25.2],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [10.0, -23.15],
+            "pos": [11.5, 26.85],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-10.0, -23.15],
+            "pos": [-11.5, 26.85],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-11.5, -26.85],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [11.5, -26.85],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [11.5, -25.2],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [-11.5, -25.2],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [16.9, -17.5],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [18.55, -17.5],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [18.55, 17.5],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [16.9, 17.5],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [-18.55, -17.5],
+            "fixed": false
+          },
+          {
+            "id": "p14",
+            "pos": [-16.9, -17.5],
+            "fixed": false
+          },
+          {
+            "id": "p15",
+            "pos": [-16.9, 17.5],
+            "fixed": false
+          },
+          {
+            "id": "p16",
+            "pos": [-18.55, 17.5],
             "fixed": false
           }
         ],
@@ -2169,6 +1986,90 @@
             "a": 4,
             "b": 1,
             "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l15",
+            "type": "line",
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l16",
+            "type": "line",
+            "a": 16,
+            "b": 13,
+            "construction": false
           }
         ],
         "constraints": [
@@ -2191,21 +2092,81 @@
             "id": "k4",
             "type": "vertical",
             "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          },
+          {
+            "id": "k9",
+            "type": "horizontal",
+            "l": 8
+          },
+          {
+            "id": "k10",
+            "type": "horizontal",
+            "l": 10
+          },
+          {
+            "id": "k11",
+            "type": "vertical",
+            "l": 9
+          },
+          {
+            "id": "k12",
+            "type": "vertical",
+            "l": 11
+          },
+          {
+            "id": "k13",
+            "type": "horizontal",
+            "l": 12
+          },
+          {
+            "id": "k14",
+            "type": "horizontal",
+            "l": 14
+          },
+          {
+            "id": "k15",
+            "type": "vertical",
+            "l": 13
+          },
+          {
+            "id": "k16",
+            "type": "vertical",
+            "l": 15
           }
         ],
         "counters": {
-          "k": 4,
-          "l": 4,
-          "p": 4
+          "k": 16,
+          "l": 16,
+          "p": 16
         }
       }
     },
     {
       "id": 17,
-      "name": "Ranhura baixo",
+      "name": "Canal tampa",
       "suppressed": false,
       "param_names": [
-        "d23"
+        "d22"
       ],
       "type": "extrude",
       "sketch": 16,
@@ -2213,7 +2174,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "0.6",
+        "distance": "3.3",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -2224,19 +2185,19 @@
     },
     {
       "id": 18,
-      "name": "Ranhura cima",
+      "name": "Ranhura trava",
       "suppressed": false,
       "param_names": [
-        "d24"
+        "d23"
       ],
       "type": "sketch",
       "plane": {
         "type": "offset",
         "base": {
           "type": "origin",
-          "name": "XZ"
+          "name": "XY"
         },
-        "distance": "25.7"
+        "distance": "20.2"
       },
       "sketch": {
         "points": [
@@ -2247,22 +2208,42 @@
           },
           {
             "id": "p1",
-            "pos": [-10.0, -24.55],
+            "pos": [-9.5, 25.7],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [10.0, -24.55],
+            "pos": [9.5, 25.7],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [10.0, -23.15],
+            "pos": [9.5, 27.25],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-10.0, -23.15],
+            "pos": [-9.5, 27.25],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [-9.5, -27.25],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [9.5, -27.25],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [9.5, -25.7],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [-9.5, -25.7],
             "fixed": false
           }
         ],
@@ -2294,6 +2275,34 @@
             "a": 4,
             "b": 1,
             "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
           }
         ],
         "constraints": [
@@ -2316,21 +2325,41 @@
             "id": "k4",
             "type": "vertical",
             "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
           }
         ],
         "counters": {
-          "k": 4,
-          "l": 4,
-          "p": 4
+          "k": 8,
+          "l": 8,
+          "p": 8
         }
       }
     },
     {
       "id": 19,
-      "name": "Ranhura cima",
+      "name": "Ranhura trava",
       "suppressed": false,
       "param_names": [
-        "d25"
+        "d24"
       ],
       "type": "extrude",
       "sketch": 18,
@@ -2338,7 +2367,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "0.6",
+        "distance": "1.2",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -2352,7 +2381,7 @@
       "name": "Entalhe abrir",
       "suppressed": false,
       "param_names": [
-        "d26"
+        "d25"
       ],
       "type": "sketch",
       "plane": {
@@ -2361,7 +2390,7 @@
           "type": "origin",
           "name": "YZ"
         },
-        "distance": "-19.599999999999998"
+        "distance": "-21"
       },
       "sketch": {
         "points": [
@@ -2372,22 +2401,22 @@
           },
           {
             "id": "p1",
-            "pos": [-6.0, 23.8],
+            "pos": [-6.0, 20.6],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [6.0, 23.8],
+            "pos": [6.0, 20.6],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [6.0, 26.1],
+            "pos": [6.0, 22.8],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [-6.0, 26.1],
+            "pos": [-6.0, 22.8],
             "fixed": false
           }
         ],
@@ -2455,7 +2484,7 @@
       "name": "Entalhe abrir",
       "suppressed": false,
       "param_names": [
-        "d27"
+        "d26"
       ],
       "type": "extrude",
       "sketch": 20,
@@ -2463,7 +2492,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "3",
+        "distance": "2.2",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -2477,7 +2506,7 @@
       "name": "Colunas placa",
       "suppressed": false,
       "param_names": [
-        "d28"
+        "d27"
       ],
       "type": "sketch",
       "plane": {
@@ -2716,7 +2745,7 @@
       "name": "Colunas placa",
       "suppressed": false,
       "param_names": [
-        "d29"
+        "d28"
       ],
       "type": "extrude",
       "sketch": 22,
@@ -2738,7 +2767,7 @@
       "name": "Alca base",
       "suppressed": false,
       "param_names": [
-        "d30"
+        "d29"
       ],
       "type": "sketch",
       "plane": {
@@ -2758,22 +2787,22 @@
           },
           {
             "id": "p1",
-            "pos": [8.4, 25.9],
+            "pos": [-3.6, 23.0],
             "fixed": false
           },
           {
             "id": "p2",
-            "pos": [15.6, 25.9],
+            "pos": [3.6, 23.0],
             "fixed": false
           },
           {
             "id": "p3",
-            "pos": [15.6, 29.7],
+            "pos": [3.6, 30.6],
             "fixed": false
           },
           {
             "id": "p4",
-            "pos": [8.4, 29.7],
+            "pos": [-3.6, 30.6],
             "fixed": false
           }
         ],
@@ -2841,7 +2870,7 @@
       "name": "Alca base",
       "suppressed": false,
       "param_names": [
-        "d31"
+        "d30"
       ],
       "type": "extrude",
       "sketch": 24,
@@ -2863,7 +2892,7 @@
       "name": "Alca aro",
       "suppressed": false,
       "param_names": [
-        "d32"
+        "d31"
       ],
       "type": "sketch",
       "plane": {
@@ -2883,7 +2912,7 @@
           },
           {
             "id": "c1.center",
-            "pos": [12.0, 29.7],
+            "pos": [0.0, 30.6],
             "fixed": false
           }
         ],
@@ -2907,7 +2936,7 @@
       "name": "Alca aro",
       "suppressed": false,
       "param_names": [
-        "d33"
+        "d32"
       ],
       "type": "extrude",
       "sketch": 26,
@@ -2929,7 +2958,7 @@
       "name": "Alca furo",
       "suppressed": false,
       "param_names": [
-        "d34"
+        "d33"
       ],
       "type": "sketch",
       "plane": {
@@ -2949,7 +2978,7 @@
           },
           {
             "id": "c1.center",
-            "pos": [12.0, 30.0],
+            "pos": [0.0, 30.900000000000002],
             "fixed": false
           }
         ],
@@ -2973,7 +3002,7 @@
       "name": "Alca furo",
       "suppressed": false,
       "param_names": [
-        "d35"
+        "d34"
       ],
       "type": "extrude",
       "sketch": 28,
@@ -3008,67 +3037,67 @@
           },
           {
             "id": "p5",
-            "pos": [31.6, -26.9],
+            "pos": [36.0, -28.0],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [27.4, -22.699999999999996],
+            "pos": [30.0, -22.0],
             "fixed": false
           },
           {
             "id": "a1.center",
-            "pos": [31.599999999999998, -22.7],
+            "pos": [36.0, -22.0],
             "fixed": false
           },
           {
             "id": "p7",
-            "pos": [60.39999999999999, -26.9],
+            "pos": [64.0, -28.0],
             "fixed": false
           },
           {
             "id": "p8",
-            "pos": [64.6, -22.699999999999996],
+            "pos": [70.0, -22.0],
             "fixed": false
           },
           {
             "id": "a2.center",
-            "pos": [60.39999999999999, -22.7],
+            "pos": [64.0, -22.0],
             "fixed": false
           },
           {
             "id": "p9",
-            "pos": [64.6, 22.699999999999996],
+            "pos": [70.0, 22.0],
             "fixed": false
           },
           {
             "id": "p10",
-            "pos": [60.39999999999999, 26.9],
+            "pos": [64.0, 28.0],
             "fixed": false
           },
           {
             "id": "a3.center",
-            "pos": [60.39999999999999, 22.7],
+            "pos": [64.0, 22.0],
             "fixed": false
           },
           {
             "id": "p11",
-            "pos": [31.6, 26.9],
+            "pos": [36.0, 28.0],
             "fixed": false
           },
           {
             "id": "p12",
-            "pos": [27.4, 22.699999999999996],
+            "pos": [30.0, 22.0],
             "fixed": false
           },
           {
             "id": "a4.center",
-            "pos": [31.599999999999998, 22.7],
+            "pos": [36.0, 22.0],
             "fixed": false
           },
           {
             "id": "p13",
-            "pos": [45.99999999999999, 0.0],
+            "pos": [50.0, 0.0],
             "fixed": false
           }
         ],
@@ -3178,8 +3207,8 @@
             "id": "k7",
             "type": "radius",
             "c": 4,
-            "value": 4.2,
-            "param": "d36"
+            "value": 6.0,
+            "param": "d35"
           },
           {
             "id": "k8",
@@ -3258,7 +3287,7 @@
         "Tampa"
       ],
       "param_names": [
-        "d37"
+        "d36"
       ],
       "type": "extrude",
       "sketch": 30,
@@ -3266,7 +3295,7 @@
         "type": "all"
       },
       "extent": {
-        "distance": "1.2",
+        "distance": "4.5",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -3277,13 +3306,13 @@
       "name": "Fillet3",
       "suppressed": false,
       "param_names": [
-        "d38"
+        "d37"
       ],
       "edge_refs": [
         {
           "dir": [1.0, 0.0, 0.0],
-          "min": [27.4, -26.9, 0.0],
-          "max": [64.6, 26.900000000000002, 1.2]
+          "min": [30.0, -28.0, 0.0],
+          "max": [70.0, 28.0, 4.5]
         }
       ],
       "edge_names": [
@@ -3291,15 +3320,40 @@
       ],
       "type": "fillet",
       "edges": [
-        [46.0, -26.9, 0.0]
+        [50.0, -28.0, 0.0]
       ],
-      "radius": "1",
+      "radius": "2",
       "body": "Tampa",
       "turn": "auto"
     },
     {
       "id": 33,
-      "name": "Abas encaixe",
+      "name": "Fillet4",
+      "suppressed": false,
+      "param_names": [
+        "d38"
+      ],
+      "edge_refs": [
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [30.0, -28.0, 0.0],
+          "max": [70.0, 28.0, 4.5]
+        }
+      ],
+      "edge_names": [
+        "F31:side:l1|F31:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [50.0, -28.0, 4.5]
+      ],
+      "radius": "0.4",
+      "body": "Tampa",
+      "turn": "auto"
+    },
+    {
+      "id": 34,
+      "name": "Interior tampa",
       "suppressed": false,
       "param_names": [
         "d39"
@@ -3321,43 +3375,661 @@
             "fixed": true
           },
           {
-            "id": "p1",
-            "pos": [35.0, 24.7],
-            "fixed": false
-          },
-          {
-            "id": "p2",
-            "pos": [57.0, 24.7],
-            "fixed": false
-          },
-          {
-            "id": "p3",
-            "pos": [57.0, 25.5],
-            "fixed": false
-          },
-          {
-            "id": "p4",
-            "pos": [35.0, 25.5],
-            "fixed": false
-          },
-          {
             "id": "p5",
-            "pos": [35.0, -25.5],
+            "pos": [33.9, -25.7],
             "fixed": false
           },
           {
             "id": "p6",
-            "pos": [57.0, -25.5],
+            "pos": [32.6, -24.4],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [33.9, -24.4],
             "fixed": false
           },
           {
             "id": "p7",
-            "pos": [57.0, -24.7],
+            "pos": [66.10000000000001, -25.7],
             "fixed": false
           },
           {
             "id": "p8",
-            "pos": [35.0, -24.7],
+            "pos": [67.4, -24.4],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [66.10000000000001, -24.4],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [67.4, 24.4],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [66.10000000000001, 25.7],
+            "fixed": false
+          },
+          {
+            "id": "a3.center",
+            "pos": [66.10000000000001, 24.4],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [33.9, 25.7],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [32.6, 24.4],
+            "fixed": false
+          },
+          {
+            "id": "a4.center",
+            "pos": [33.9, 24.4],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [50.0, 0.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 5,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 8,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 11,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 3,
+            "a": 2,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "a3",
+            "type": "arc",
+            "c": 9,
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "a4",
+            "type": "arc",
+            "c": 12,
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 3,
+            "b": 9,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "tangent",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "id": "k6",
+            "type": "tangent",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k7",
+            "type": "radius",
+            "c": 4,
+            "value": 1.3,
+            "param": "d40"
+          },
+          {
+            "id": "k8",
+            "type": "tangent",
+            "a": 0,
+            "b": 5
+          },
+          {
+            "id": "k9",
+            "type": "tangent",
+            "a": 1,
+            "b": 5
+          },
+          {
+            "id": "k10",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k11",
+            "type": "tangent",
+            "a": 1,
+            "b": 6
+          },
+          {
+            "id": "k12",
+            "type": "tangent",
+            "a": 2,
+            "b": 6
+          },
+          {
+            "id": "k13",
+            "type": "equal",
+            "a": 4,
+            "b": 6
+          },
+          {
+            "id": "k14",
+            "type": "tangent",
+            "a": 2,
+            "b": 7
+          },
+          {
+            "id": "k15",
+            "type": "tangent",
+            "a": 3,
+            "b": 7
+          },
+          {
+            "id": "k16",
+            "type": "equal",
+            "a": 4,
+            "b": 7
+          },
+          {
+            "id": "k17",
+            "type": "midpoint",
+            "p": 13,
+            "l": 8
+          }
+        ],
+        "counters": {
+          "a": 4,
+          "k": 17,
+          "l": 5,
+          "p": 13
+        }
+      }
+    },
+    {
+      "id": 35,
+      "name": "Interior tampa",
+      "suppressed": false,
+      "param_names": [
+        "d41"
+      ],
+      "type": "extrude",
+      "sketch": 34,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "4.5",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Tampa"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Lingua",
+      "suppressed": false,
+      "param_names": [
+        "d42"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "4.49"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [39.0, 25.7],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [61.0, 25.7],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [61.0, 26.7],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [39.0, 26.7],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [39.0, -26.7],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [61.0, -26.7],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [61.0, -25.7],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [39.0, -25.7],
+            "fixed": false
+          },
+          {
+            "id": "p9",
+            "pos": [67.4, -17.0],
+            "fixed": false
+          },
+          {
+            "id": "p10",
+            "pos": [68.4, -17.0],
+            "fixed": false
+          },
+          {
+            "id": "p11",
+            "pos": [68.4, 17.0],
+            "fixed": false
+          },
+          {
+            "id": "p12",
+            "pos": [67.4, 17.0],
+            "fixed": false
+          },
+          {
+            "id": "p13",
+            "pos": [31.6, -17.0],
+            "fixed": false
+          },
+          {
+            "id": "p14",
+            "pos": [32.6, -17.0],
+            "fixed": false
+          },
+          {
+            "id": "p15",
+            "pos": [32.6, 17.0],
+            "fixed": false
+          },
+          {
+            "id": "p16",
+            "pos": [31.6, 17.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l9",
+            "type": "line",
+            "a": 9,
+            "b": 10,
+            "construction": false
+          },
+          {
+            "id": "l10",
+            "type": "line",
+            "a": 10,
+            "b": 11,
+            "construction": false
+          },
+          {
+            "id": "l11",
+            "type": "line",
+            "a": 11,
+            "b": 12,
+            "construction": false
+          },
+          {
+            "id": "l12",
+            "type": "line",
+            "a": 12,
+            "b": 9,
+            "construction": false
+          },
+          {
+            "id": "l13",
+            "type": "line",
+            "a": 13,
+            "b": 14,
+            "construction": false
+          },
+          {
+            "id": "l14",
+            "type": "line",
+            "a": 14,
+            "b": 15,
+            "construction": false
+          },
+          {
+            "id": "l15",
+            "type": "line",
+            "a": 15,
+            "b": 16,
+            "construction": false
+          },
+          {
+            "id": "l16",
+            "type": "line",
+            "a": 16,
+            "b": 13,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "horizontal",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "vertical",
+            "l": 1
+          },
+          {
+            "id": "k4",
+            "type": "vertical",
+            "l": 3
+          },
+          {
+            "id": "k5",
+            "type": "horizontal",
+            "l": 4
+          },
+          {
+            "id": "k6",
+            "type": "horizontal",
+            "l": 6
+          },
+          {
+            "id": "k7",
+            "type": "vertical",
+            "l": 5
+          },
+          {
+            "id": "k8",
+            "type": "vertical",
+            "l": 7
+          },
+          {
+            "id": "k9",
+            "type": "horizontal",
+            "l": 8
+          },
+          {
+            "id": "k10",
+            "type": "horizontal",
+            "l": 10
+          },
+          {
+            "id": "k11",
+            "type": "vertical",
+            "l": 9
+          },
+          {
+            "id": "k12",
+            "type": "vertical",
+            "l": 11
+          },
+          {
+            "id": "k13",
+            "type": "horizontal",
+            "l": 12
+          },
+          {
+            "id": "k14",
+            "type": "horizontal",
+            "l": 14
+          },
+          {
+            "id": "k15",
+            "type": "vertical",
+            "l": 13
+          },
+          {
+            "id": "k16",
+            "type": "vertical",
+            "l": 15
+          }
+        ],
+        "counters": {
+          "k": 16,
+          "l": 16,
+          "p": 16
+        }
+      }
+    },
+    {
+      "id": 37,
+      "name": "Lingua",
+      "suppressed": false,
+      "param_names": [
+        "d43"
+      ],
+      "type": "extrude",
+      "sketch": 36,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2.01",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Tampa"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Friso trava",
+      "suppressed": false,
+      "param_names": [
+        "d44"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "5.1"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [41.0, 26.69],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [59.0, 26.69],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [59.0, 27.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [41.0, 27.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [41.0, -27.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [59.0, -27.0],
+            "fixed": false
+          },
+          {
+            "id": "p7",
+            "pos": [59.0, -26.69],
+            "fixed": false
+          },
+          {
+            "id": "p8",
+            "pos": [41.0, -26.69],
             "fixed": false
           }
         ],
@@ -3469,269 +4141,19 @@
       }
     },
     {
-      "id": 34,
-      "name": "Abas encaixe",
+      "id": 39,
+      "name": "Friso trava",
       "suppressed": false,
       "param_names": [
-        "d40"
+        "d45"
       ],
       "type": "extrude",
-      "sketch": 33,
+      "sketch": 38,
       "profiles": {
         "type": "all"
       },
       "extent": {
-        "distance": "2.5",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
-      "operation": "join",
-      "targets": [
-        "Tampa"
-      ]
-    },
-    {
-      "id": 35,
-      "name": "Friso cima",
-      "suppressed": false,
-      "param_names": [
-        "d41"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "XZ"
-        },
-        "distance": "25.45"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [37.0, -2.95],
-            "fixed": false
-          },
-          {
-            "id": "p2",
-            "pos": [55.0, -2.95],
-            "fixed": false
-          },
-          {
-            "id": "p3",
-            "pos": [55.0, -1.95],
-            "fixed": false
-          },
-          {
-            "id": "p4",
-            "pos": [37.0, -1.95],
-            "fixed": false
-          }
-        ],
-        "curves": [
-          {
-            "id": "l1",
-            "type": "line",
-            "a": 1,
-            "b": 2,
-            "construction": false
-          },
-          {
-            "id": "l2",
-            "type": "line",
-            "a": 2,
-            "b": 3,
-            "construction": false
-          },
-          {
-            "id": "l3",
-            "type": "line",
-            "a": 3,
-            "b": 4,
-            "construction": false
-          },
-          {
-            "id": "l4",
-            "type": "line",
-            "a": 4,
-            "b": 1,
-            "construction": false
-          }
-        ],
-        "constraints": [
-          {
-            "id": "k1",
-            "type": "horizontal",
-            "l": 0
-          },
-          {
-            "id": "k2",
-            "type": "horizontal",
-            "l": 2
-          },
-          {
-            "id": "k3",
-            "type": "vertical",
-            "l": 1
-          },
-          {
-            "id": "k4",
-            "type": "vertical",
-            "l": 3
-          }
-        ],
-        "counters": {
-          "k": 4,
-          "l": 4,
-          "p": 4
-        }
-      }
-    },
-    {
-      "id": 36,
-      "name": "Friso cima",
-      "suppressed": false,
-      "param_names": [
-        "d42"
-      ],
-      "type": "extrude",
-      "sketch": 35,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "0.55",
-        "convention": "total_distance",
-        "direction": "positive"
-      },
-      "operation": "join",
-      "targets": [
-        "Tampa"
-      ]
-    },
-    {
-      "id": 37,
-      "name": "Friso baixo",
-      "suppressed": false,
-      "param_names": [
-        "d43"
-      ],
-      "type": "sketch",
-      "plane": {
-        "type": "offset",
-        "base": {
-          "type": "origin",
-          "name": "XZ"
-        },
-        "distance": "-26"
-      },
-      "sketch": {
-        "points": [
-          {
-            "id": "origin",
-            "pos": [0.0, 0.0],
-            "fixed": true
-          },
-          {
-            "id": "p1",
-            "pos": [37.0, -2.95],
-            "fixed": false
-          },
-          {
-            "id": "p2",
-            "pos": [55.0, -2.95],
-            "fixed": false
-          },
-          {
-            "id": "p3",
-            "pos": [55.0, -1.95],
-            "fixed": false
-          },
-          {
-            "id": "p4",
-            "pos": [37.0, -1.95],
-            "fixed": false
-          }
-        ],
-        "curves": [
-          {
-            "id": "l1",
-            "type": "line",
-            "a": 1,
-            "b": 2,
-            "construction": false
-          },
-          {
-            "id": "l2",
-            "type": "line",
-            "a": 2,
-            "b": 3,
-            "construction": false
-          },
-          {
-            "id": "l3",
-            "type": "line",
-            "a": 3,
-            "b": 4,
-            "construction": false
-          },
-          {
-            "id": "l4",
-            "type": "line",
-            "a": 4,
-            "b": 1,
-            "construction": false
-          }
-        ],
-        "constraints": [
-          {
-            "id": "k1",
-            "type": "horizontal",
-            "l": 0
-          },
-          {
-            "id": "k2",
-            "type": "horizontal",
-            "l": 2
-          },
-          {
-            "id": "k3",
-            "type": "vertical",
-            "l": 1
-          },
-          {
-            "id": "k4",
-            "type": "vertical",
-            "l": 3
-          }
-        ],
-        "counters": {
-          "k": 4,
-          "l": 4,
-          "p": 4
-        }
-      }
-    },
-    {
-      "id": 38,
-      "name": "Friso baixo",
-      "suppressed": false,
-      "param_names": [
-        "d44"
-      ],
-      "type": "extrude",
-      "sketch": 37,
-      "profiles": {
-        "type": "all"
-      },
-      "extent": {
-        "distance": "0.55",
+        "distance": "0.8",
         "convention": "total_distance",
         "direction": "positive"
       },
@@ -3741,6 +4163,6 @@
       ]
     }
   ],
-  "next_id": 39,
+  "next_id": 40,
   "next_component_color_index": 0
 }

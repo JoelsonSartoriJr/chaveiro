@@ -23,59 +23,67 @@ PERF = (33.0, 50.8, 1.6)       # placa perfurada cortada com 13 x 20 furos (pass
 PERF_GAP = 0.3                 # módulos rente à placa
 BACK_CLR = 1.2                 # pontas de solda + fita isolante atrás da placa
 
-WALL, FRONT, LID = 1.2, 1.2, 1.2
-FIT = 0.2                      # folga da tampa por lado
-IW, IH, IR = 34.8, 51.4, 1.3   # interno: bateria + 0,6 / 1,0; raio limitado pelos cantos dela
-OW, OH, OR = IW+2*WALL, IH+2*WALL, 4.2
-Z_BRD = FRONT + DISP[2]        # começo da camada das placas
-Z_PCB = Z_BRD + BOARDS_T       # costas dos módulos
-Z_PF = Z_PCB + PERF_GAP        # face da placa perfurada (apoia nas colunas)
-D = Z_PF + PERF[2] + BACK_CLR + BAT[2]   # profundidade da caixa
-USB_Z = Z_PCB - 1.0 - 1.6      # centro dos USB-C
-TP_Y0 = -IH/2 + 0.15           # TP4056 embaixo (USB-C para baixo)
-TP_Y1 = TP_Y0 + TP[1] + 0.4
-ESP_Y1 = IH/2 - 0.15           # ESP32 em cima (USB-C para cima)
-ESP_Y0 = ESP_Y1 - ESP[1] - 0.4
-LIP_H = 2.5
-RIDGE_Z = D + LID - (LID + LIP_H/2)
+FRONT, LID = 1.2, 1.2           # frente e fundo da tampa
+IW, IH, IR = 34.8, 51.4, 1.3    # cavidade da bateria/placas: bateria + 0,6 / 1,0
+OW, OH, OR = 40.0, 56.0, 6.0    # contorno "seixo" (cantos R6, parede mínima ~1 mm no canto)
+RF, RB = 3.0, 2.0               # frente e costas abauladas (filetes)
+POCKET = (DISP[0]+0.6, DISP[1]+0.6, 1.0)   # bolso justo da tela
+WIN = (28.8, 33.6, 4.0)         # janela da tela (L, A, raio)
+WIN_CH = 0.8                    # chanfro da janela
+USB = (9.4, 3.6, 1.7)           # rasgos USB-C (L, A, raio)
+LY, LR, LH, LT = OH/2+2.6, 3.6, 1.7, 4.0   # alça centralizada: centro, raio, raio do furo, espessura
+Z_BRD = FRONT + DISP[2]         # começo da camada das placas
+Z_PCB = Z_BRD + BOARDS_T        # costas dos módulos
+Z_PF = Z_PCB + PERF_GAP         # face da placa perfurada (apoia nas colunas)
+D = Z_PF + PERF[2] + BACK_CLR + BAT[2]   # da frente até as costas da bateria
+TOT = D + LID                   # espessura total
+LCUP = 4.5                      # altura da tampa-concha
+ZS = TOT - LCUP                 # emenda frente/tampa
+TG = (1.0, 2.0, 0.15)           # língua da tampa: espessura, altura, folga por lado
+TG_X, TG_Y = 11.0, 17.0         # meia-largura das línguas (cima/baixo, laterais)
+USB_Z = Z_PCB - 1.0 - 1.6       # centro dos USB-C
+X = 50                          # tampa ao lado da frente, na mesa
 
 # ---------------- Frente ----------------
 c("sketch.create", plane="XY", name="Contorno"); rr(0, 0, OW, OH, OR); c("sketch.finish")
-c("solid.extrude", distance=D, operation="new", body_name="Frente", name="Corpo")
-body_cut("XY", FRONT, lambda: rr(0, 0, IW, IH, IR), D, "Frente", "Interior")
-c("solid.fillet", edges=[[0, -OH/2, 0]], radius=1.5, body="Frente")
-c("solid.fillet", edges=[[0, -OH/2, D]], radius=0.4, body="Frente")
-body_cut("XY", 0, lambda: rr(0, 0, 28.8, 33.6, 4), FRONT+1, "Frente", "Janela tela")
-c("solid.chamfer", edges=[[0, -16.8, 0]], distance=0.5, body="Frente")
-def moldura(): rr(0, 0, DISP[0]+2.2, DISP[1]+2.2, 1.5); rr(0, 0, DISP[0]+0.6, DISP[1]+0.6, 1)
-body_join("XY", FRONT, moldura, 3.0, "Frente", "Moldura tela")
-usb = lambda: rr(0, -USB_Z, 9.4, 3.6, 1.7)                  # XZ: y do esboço = -Z
-body_cut("XZ", -(OH/2+1), usb, 3, "Frente", "USB-C carregar (TP4056)")
-body_cut("XZ", OH/2-2, usb, 3, "Frente", "USB-C programar (ESP32)")
-ranhura = lambda: rect(-10, -(RIDGE_Z+0.7), 10, -(RIDGE_Z-0.7))
-body_cut("XZ", -(IH/2+0.6), ranhura, 0.6, "Frente", "Ranhura baixo")
-body_cut("XZ", IH/2, ranhura, 0.6, "Frente", "Ranhura cima")
-body_cut("YZ", -(OW/2+1), lambda: rect(-6, D-1.3, 6, D+1), 3, "Frente", "Entalhe abrir")
-def colunas():                                                # apoio da placa perfurada (3 cantos;
-    a, b = IW/2, IH/2                                         #  o 4º fica livre para os fios da bateria)
+c("solid.extrude", distance=ZS, operation="new", body_name="Frente", name="Corpo")
+c("solid.fillet", edges=[[0, -OH/2, 0]], radius=RF, body="Frente")
+c("solid.fillet", edges=[[0, -OH/2, ZS]], radius=0.4, body="Frente")
+body_cut("XY", FRONT, lambda: rr(0, 0, *POCKET), DISP[2], "Frente", "Bolso tela")
+body_cut("XY", Z_BRD, lambda: rr(0, 0, IW, IH, IR), ZS, "Frente", "Interior")
+body_cut("XY", 0, lambda: rr(0, 0, *WIN), FRONT+1, "Frente", "Janela tela")
+c("solid.chamfer", edges=[[0, -WIN[1]/2, 0]], distance=WIN_CH, body="Frente")
+usb = lambda: rr(0, -USB_Z, *USB)                                 # XZ: y do esboço = -Z
+body_cut("XZ", -(OH/2+1), usb, (OH-IH)/2+2, "Frente", "USB-C carregar (TP4056)")
+body_cut("XZ", IH/2-1, usb, (OH-IH)/2+2, "Frente", "USB-C programar (ESP32)")
+t, h, f = TG
+def rebaixo():                                                    # canal da língua, dentro da parede
+    rect(-TG_X-0.5, IH/2-0.5, TG_X+0.5, IH/2+t+f); rect(-TG_X-0.5, -IH/2+0.5, TG_X+0.5, -IH/2-t-f)
+    rect(IW/2-0.5, -TG_Y-0.5, IW/2+t+f, TG_Y+0.5); rect(-IW/2+0.5, -TG_Y-0.5, -IW/2-t-f, TG_Y+0.5)
+body_cut("XY", ZS-h-0.3, rebaixo, h+1.3, "Frente", "Canal tampa")
+def ranhura(): rect(-TG_X+1.5, IH/2, TG_X-1.5, IH/2+t+f+0.4); rect(-TG_X+1.5, -IH/2, TG_X-1.5, -IH/2-t-f-0.4)
+body_cut("XY", ZS-h/2-0.6, ranhura, 1.2, "Frente", "Ranhura trava")
+body_cut("YZ", -(OW/2+1), lambda: rect(-6, ZS-1.2, 6, ZS+1), 2.2, "Frente", "Entalhe abrir")
+def colunas():                                                    # apoio da placa (3 cantos; o 4º
+    a, b = IW/2, IH/2                                             #  fica livre para os fios da bateria)
     rect(a-2.5, b-2.5, a+0.5, b+0.5); rect(a-2.5, -b+2.5, a+0.5, -b-0.5); rect(-a+2.5, -b+2.5, -a-0.5, -b-0.5)
 body_join("XY", FRONT, colunas, Z_PF-FRONT, "Frente", "Colunas placa")
-LX, LY, LR = 12.0, OH/2+2.8, 3.6                             # alça no canto de cima
-body_join("XY", 0, lambda: rect(LX-LR, OH/2-1.0, LX+LR, LY), 4, "Frente", "Alca base")
-body_join("XY", 0, lambda: c("sketch.circle.center", center=[LX, LY], radius=LR), 4, "Frente", "Alca aro")
-body_cut("XY", 0, lambda: c("sketch.circle.center", center=[LX, LY+0.3], radius=1.7), 5, "Frente", "Alca furo")
+body_join("XY", 0, lambda: rect(-LR, OH/2-5, LR, LY), LT, "Frente", "Alca base")
+body_join("XY", 0, lambda: c("sketch.circle.center", center=[0, LY], radius=LR), LT, "Frente", "Alca aro")
+body_cut("XY", 0, lambda: c("sketch.circle.center", center=[0, LY+0.3], radius=LH), LT+1, "Frente", "Alca furo")
 
-# ---------------- Tampa (deitada, abas para cima) ----------------
-X = 46
+# ---------------- Tampa-concha (deitada, costas na mesa, língua para cima) ----------------
 c("sketch.create", plane="XY", name="Tampa"); rr(X, 0, OW, OH, OR); c("sketch.finish")
-c("solid.extrude", distance=LID, operation="new", body_name="Tampa", name="Tampa")
-c("solid.fillet", edges=[[X, -OH/2, 0]], radius=1.0, body="Tampa")
-ye = IH/2 - FIT
-def abas(): rect(X-11, ye-0.8, X+11, ye); rect(X-11, -ye, X+11, -ye+0.8)
-body_join("XY", LID, abas, LIP_H, "Tampa", "Abas encaixe")
-rz = LID + LIP_H/2
-body_join("XZ", ye-0.05, lambda: rect(X-9, -(rz+0.5), X+9, -(rz-0.5)), 0.55, "Tampa", "Friso cima")
-body_join("XZ", -ye-0.5, lambda: rect(X-9, -(rz+0.5), X+9, -(rz-0.5)), 0.55, "Tampa", "Friso baixo")
+c("solid.extrude", distance=LCUP, operation="new", body_name="Tampa", name="Tampa")
+c("solid.fillet", edges=[[X, -OH/2, 0]], radius=RB, body="Tampa")
+c("solid.fillet", edges=[[X, -OH/2, LCUP]], radius=0.4, body="Tampa")
+body_cut("XY", LID, lambda: rr(X, 0, IW, IH, IR), LCUP, "Tampa", "Interior tampa")
+def lingua():
+    rect(X-TG_X, IH/2, X+TG_X, IH/2+t); rect(X-TG_X, -IH/2, X+TG_X, -IH/2-t)
+    rect(X+IW/2, -TG_Y, X+IW/2+t, TG_Y); rect(X-IW/2, -TG_Y, X-IW/2-t, TG_Y)
+body_join("XY", LCUP-0.01, lingua, h+0.01, "Tampa", "Lingua")
+def friso(): rect(X-TG_X+2, IH/2+t-0.01, X+TG_X-2, IH/2+t+0.3); rect(X-TG_X+2, -IH/2-t+0.01, X+TG_X-2, -IH/2-t-0.3)
+body_join("XY", LCUP+h/2-0.4, friso, 0.8, "Tampa", "Friso trava")
 
 # ---------------- SolidCraft -> .sc, STLs e .3mf da A1 ----------------
 HERE = os.path.dirname(os.path.abspath(__file__))

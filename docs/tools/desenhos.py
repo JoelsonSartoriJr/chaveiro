@@ -17,25 +17,9 @@ _sec = "\n".join(_sec.split("\n")[1:])
 M = {}
 exec(_sec, M)
 globals().update({k: v for k, v in M.items() if k.isupper() or k in ("D",)})
+MOL_O = POCKET
 
-# medidas que no gen_case.py estão escritas dentro dos comandos: conferidas no texto
-for lit in ("LX, LY, LR = 12.0, OH/2+2.8, 3.6", "rr(0, 0, 28.8, 33.6, 4)", "rr(0, -USB_Z, 9.4, 3.6, 1.7)",
-            "DISP[0]+2.2", "DISP[0]+0.6", "rect(-6, D-1.3, 6, D+1)", "rect(X-11, ye-0.8, X+11, ye)",
-            "rect(-10, -(RIDGE_Z+0.7), 10, -(RIDGE_Z-0.7))", "rect(X-9, -(rz+0.5), X+9, -(rz-0.5))",
-            "a-2.5, b-2.5, a+0.5, b+0.5", "radius=1.7",
-            "solid.fillet\", edges=[[0, -OH/2, 0]], radius=1.5"):
-    assert lit in SRC, f"gen_case.py mudou: não achei  {lit}"
-LX, LR = 12.0, 3.6
-LY = OH / 2 + 2.8
-WIN = (28.8, 33.6, 4.0)             # janela da tela (L, A, raio)
-MOL_O = (DISP[0] + 2.2, DISP[1] + 2.2, 1.5)   # moldura: contorno externo
-MOL_I = (DISP[0] + 0.6, DISP[1] + 0.6, 1.0)   # moldura: contorno interno
-USB = (9.4, 3.6)                    # rasgo USB-C (L, A)
-TOT = D + LID
-YE = IH / 2 - FIT                   # face externa das abas da tampa
-TAB_W, TAB_T, FRISO_W, FRISO_T = 22.0, 0.8, 18.0, 0.55
-GRV_W, GRV_H, GRV_D = 20.0, 1.4, 0.6    # ranhura na parede
-NOTCH_W = 12.0
+LX = 0.0
 PITCH = 2.54
 
 INK, INK2, PUR = "#2c2c2a", "#5F5E5A", "#534AB7"
@@ -192,7 +176,7 @@ def folha1():
     fr.circ(LX, LY, LR)
     fr.rect(-OW / 2, -OH / 2, OW / 2, OH / 2, OR)
     fr.rect(LX - LR + 0.2, OH / 2 - 0.9, LX + LR - 0.2, OH / 2 + 0.5, 0, f'fill="{BODY}" stroke="none"')
-    fr.circ(LX, LY + 0.3, 1.7, WHITE)
+    fr.circ(LX, LY + 0.3, LH, WHITE)
     fr.rect(-WIN[0] / 2, -WIN[1] / 2, WIN[0] / 2, WIN[1] / 2, WIN[2], f'fill="#F1EFE8" stroke="{PUR}" stroke-width="1.4"')
     fr.rect(-MOL_O[0] / 2, -MOL_O[1] / 2, MOL_O[0] / 2, MOL_O[1] / 2, MOL_O[2], HID)
     fr.line(-OW / 2 - 4, 0, OW / 2 + 4, 0)
@@ -205,32 +189,31 @@ def folha1():
     fr.dim((WIN[0] / 2, 6.5), (-WIN[0] / 2, 6.5), 0, fmt(WIN[0]))
     fr.dim((-9, -WIN[1] / 2), (-9, WIN[1] / 2), 0, fmt(WIN[1]))
     fr.dim((-OW / 2, -OH / 2 + 6.5), (-WIN[0] / 2, -OH / 2 + 6.5), 0, None, True, size=9)
-    fr.dim((OW / 2, LY + LR), (LX, LY + LR), -14, fmt(OW / 2 - LX) + " (eixo)", True)
     fr.dim((LX - LR, LY + LR), (LX + LR, LY + LR), -30, "Ø" + fmt(2 * LR))
     x, y = fr.p(LX + 1.2, LY + 1.2)
-    fr.leader(LX + 1.2, LY + 1.2, x + 70, y - 28, "furo Ø" + fmt(2 * 1.7), size=10)
+    fr.leader(LX + 1.2, LY + 1.2, x + 70, y - 28, "furo Ø" + fmt(2 * LH), size=10)
     x, y = fr.p(-OW / 2 + 0.9, -OH / 2 + 0.9)
     fr.leader(-OW / 2 + OR * (1 - 0.7071), -OH / 2 + OR * (1 - 0.7071), x + 70, y + 22, "R" + fmt(OR), "end")
 
     # ---------------- LATERAL ESQUERDA ----------------
     lt.text(D / 2, -OH / 2, "LATERAL ESQUERDA", 13, w=700, dy=84)
     lt.text(D / 2, -OH / 2, "tampa ← → frente", 10, col=INK2, dy=100)
-    lt.rect(0, OH / 2, 4, LY + LR, 0, OUTL)
-    lt.rect(0, -OH / 2, D, OH / 2, 1.0)
-    lt.rect(D, -OH / 2, TOT, OH / 2, 0.5, f'fill="#CFC6F2" stroke="{PUR}" stroke-width="1.6"')
+    lt.rect(0, OH / 2, LT, LY + LR, 0, OUTL)
+    lt.rect(0, -OH / 2, ZS, OH / 2, RF)
+    lt.rect(ZS, -OH / 2, TOT, OH / 2, RB, f'fill="#CFC6F2" stroke="{PUR}" stroke-width="1.6"')
     lt.rect(0.1, OH / 2 - 0.9, 3.9, OH / 2 + 0.5, 0, f'fill="{BODY}" stroke="none"')
     lt.line(-2, 0, TOT + 2, 0)
-    lt.dim((0, -OH / 2), (D, -OH / 2), 24)
-    lt.dim((D, -OH / 2), (TOT, -OH / 2), 24, fmt(LID), True)
+    lt.dim((0, -OH / 2), (ZS, -OH / 2), 24)
+    lt.dim((ZS, -OH / 2), (TOT, -OH / 2), 24, fmt(LCUP), True)
     lt.dim((0, -OH / 2), (TOT, -OH / 2), 50, fmt(TOT) + " total")
     lt.dim((0, OH / 2), (0, LY + LR), 32, fmt(LY + LR - OH / 2) + " alça", True)
-    lt.dim((0, LY + LR), (4, LY + LR), -14, "4 (espessura)", True)
+    lt.dim((0, LY + LR), (4, LY + LR), -14, fmt(LT) + " (espessura)", True)
 
     # ---------------- TOPO ----------------
     tp.text(0, TOT, "TOPO", 13, w=700, dy=-46)
     tp.rect(LX - LR, 0, LX + LR, 4, 0, f'fill="#CFC6F2" stroke="{PUR}" stroke-width="1.4"')
-    tp.rect(-OW / 2, 0, OW / 2, D, 1.0)
-    tp.rect(-OW / 2, D, OW / 2, TOT, 0.5, f'fill="#CFC6F2" stroke="{PUR}" stroke-width="1.6"')
+    tp.rect(-OW / 2, 0, OW / 2, ZS, RF)
+    tp.rect(-OW / 2, ZS, OW / 2, TOT, RB, f'fill="#CFC6F2" stroke="{PUR}" stroke-width="1.6"')
     tp.rect(LX - LR + 0.15, 0.1, LX + LR - 0.15, 3.9, 0, f'fill="#CFC6F2" stroke="none"')
     tp.rect(-USB[0] / 2, USB_Z - USB[1] / 2, USB[0] / 2, USB_Z + USB[1] / 2, USB[1] / 2, f'fill="{NAVY}" stroke="none"')
     tp.line(0, -3, 0, TOT + 3)
@@ -239,16 +222,16 @@ def folha1():
     tp.dim((USB[0] / 2, USB_Z - 4.6), (-USB[0] / 2, USB_Z - 4.6), 0, fmt(USB[0]))
     tp.dim((-OW / 2 + 4, USB_Z - USB[1] / 2), (-OW / 2 + 4, USB_Z + USB[1] / 2), 0, fmt(USB[1]), True)
     tp.dim((-OW / 2 + 9, 0), (-OW / 2 + 9, USB_Z), 0, fmt(USB_Z))
-    tp.dim((-OW / 2, 0), (-OW / 2, D), 32 + 0, fmt(D) + " corpo")
+    tp.dim((-OW / 2, 0), (-OW / 2, ZS), 32 + 0, fmt(ZS) + " frente")
 
     # notas
     nx = 790
     notas = ["NOTAS",
-             f"• Raio externo R{fmt(OR)}; interno R{fmt(IR)}; parede {fmt(WALL)}; frente {fmt(FRONT)}.",
-             f"• Rasgos USB-C {fmt(USB[0])} × {fmt(USB[1])} (cantos R1,7), centro a {fmt(USB_Z)} da frente.",
-             "• Sem botões: liga ao conectar a bateria.",
-             f"• Alça: furo Ø{fmt(2*1.7)} na espessura de 4 mm, a {fmt(LY+LR-OH/2)} acima do corpo.",
-             f"• Janela da tela {fmt(WIN[0])} × {fmt(WIN[1])} (R{fmt(WIN[2])}), centrada: 4,4 dos lados e {fmt((OH-WIN[1])/2)} em cima/embaixo.",
+             f"• Cantos R{fmt(OR)}; frente abaulada R{fmt(RF)}, costas R{fmt(RB)}; tampa-concha de {fmt(LCUP)}.",
+             f"• Rasgos USB-C {fmt(USB[0])} × {fmt(USB[1])} (cantos R{fmt(USB[2])}), centro a {fmt(USB_Z)} da frente.",
+             f"• Tampa: língua de {fmt(TG[0])} × {fmt(TG[1])} na parede, com trava; entalhe na lateral.",
+             f"• Alça centralizada: furo Ø{fmt(2*LH)} na espessura de {fmt(LT)} mm, a {fmt(LY+LR-OH/2)} acima do corpo.",
+             f"• Janela da tela {fmt(WIN[0])} × {fmt(WIN[1])} (R{fmt(WIN[2])}), centrada: {fmt((OW-WIN[0])/2)} dos lados e {fmt((OH-WIN[1])/2)} em cima/embaixo.",
              "• Tolerância típica de impressão FDM: ±0,2 mm."]
     for i, t in enumerate(notas):
         f.text(nx, 420 + i * 21, t, 11, "start", 700 if i == 0 else 400, INK if i == 0 else INK2)

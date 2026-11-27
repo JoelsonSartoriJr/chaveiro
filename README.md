@@ -8,7 +8,7 @@ e fica salva na flash.
 
 | | |
 | - | - |
-| Case | 37,2 × 53,8 × 26,3 mm (60,2 com a alça), 2 peças em PLA, sem suportes |
+| Case | 40 × 56 × 26,3 mm (62,2 com a alça), formato "seixo" com frente e costas abauladas; 2 peças em PLA, sem suportes |
 | Tela | 240 × 280 px, ST7789V2, SPI 40 MHz |
 | Memória | 1 imagem, ou animação de até 10 quadros 240×280 / 40 quadros 120×140 |
 | Autonomia | ~13–15 h ligado (estimativa; D1 corta um pouco do fim da carga) |
@@ -89,7 +89,8 @@ cada fio de U3↔seu pino têm que bipar; J2↔J3, J4↔J3 e J2↔J4 **não** po
 5. **Bateria:** fios pelo canto cortado, vermelho em B+, preto em B−. Isole o
    verso com kapton.
 6. **Fechar:** U3 na moldura (vidro para a janela), PCB1 com os componentes para
-   a tela até as 3 colunas, BT1 por cima, tampa até o clique.
+   a tela até as 3 colunas, BT1 por cima; encaixe a tampa-concha (línguas para dentro) até o clique.
+   Para abrir: unha no entalhe da lateral direita.
 
 ![Vistas do case](docs/img/tec-01-vistas.svg)
 
@@ -110,7 +111,7 @@ cada fio de U3↔seu pino têm que bipar; J2↔J3, J4↔J3 e J2↔J4 **não** po
 | Chuvisco | `-DKEYCHAN_SPI_HZ=20000000` em `build_flags` |
 | Rede não aparece | LED azul piscando = falha no WiFi: desligue e ligue |
 | Reinicia com a bateria fraca | Queda do D1 no fim da carga: carregue |
-| Tampa dura ou solta | Mude `FIT` em `cad/gen_case.py` |
+| Tampa dura ou solta | Mude a folga `TG` (3º valor) em `cad/gen_case.py` |
 
 Sem botão, o chaveiro funciona até a bateria acabar (~13–15 h); a proteção do TP4056 corta
 antes de descarregar demais. Depois é só carregar pelo J2.
