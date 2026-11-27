@@ -41,6 +41,3 @@ constexpr uint16_t SCREEN_W = 240, SCREEN_H = 280;
 // ---------------------------- Outros ----------------------------
 constexpr uint32_t HOLD_OFF_MS = 1500;   // tempo segurando o botão para desligar
 constexpr uint8_t  BRIGHTNESS_DEFAULT = 200;
-#ifndef KEYCHAN_LOG
-#define KEYCHAN_LOG 1                    // logs no USB Serial/JTAG
-#endif

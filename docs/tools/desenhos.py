@@ -183,7 +183,7 @@ class V:
 def folha1():
     S = 7.0
     f = Fig(1200, 1010, "keychan — vistas externas do case",
-            f"Corpo {fmt(OW)} × {fmt(OH)} × {fmt(TOT)} mm (+ alça). +X é a ESQUERDA de quem olha a tela. Tracejado = oculto.", S, "1/4")
+            f"Corpo {fmt(OW)} × {fmt(OH)} × {fmt(TOT)} mm (+ alça). +X é a ESQUERDA de quem olha a tela. Tracejado = oculto.", S, "1/2")
     oyF = 400 + (LY + LR) * S
     fr = V(f, 560, oyF, S, -1, -1)           # frente (X,Y)
     lt = V(f, 330, oyF, S, -1, -1)           # lateral esquerda (Z,Y)
@@ -269,240 +269,12 @@ def folha1():
 
 
 # ======================================================================
-# FOLHA 2 — cortes
-# ======================================================================
-def folha2():
-    S = 9.0
-    f = Fig(1200, 1010, "keychan — cortes A-A e B-B (camadas)",
-            "A-A: corte vertical pelo centro (x = 0).   B-B: corte horizontal pelo botão (y = +8).   Hachurado = peça impressa.", S, "2/4")
-    a = V(f, 90, 200 + OH / 2 * S + 20, S, 1, -1)       # (Z,Y)
-    a.title(TOT / 2, OH / 2 + 13.5, "CORTE A-A", "frente → tampa")
-    Z = {"frente": (0, FRONT), "tela": (FRONT, Z_BRD), "placas": (Z_BRD, Z_PCB), "placa perf": (Z_PF, Z_PF + PERF[2]),
-         "bateria": (D - BAT[2], D), "tampa": (D, TOT)}
-    bz0, bz1 = Z["bateria"]
-    # peça impressa — frente
-    for sg in (1, -1):
-        a.rect(0, sg * WIN[1] / 2, FRONT, sg * OH / 2, 0, HATCH)                     # frente (fora da janela)
-        a.rect(FRONT, sg * (MOL_I[1] / 2), FRONT + 3.0, sg * (MOL_O[1] / 2), 0, HATCH)  # moldura
-        # parede lateral com rasgo USB-C e ranhura
-        y0, y1 = sorted((sg * IH / 2, sg * OH / 2))
-        u0, u1 = USB_Z - USB[1] / 2, USB_Z + USB[1] / 2
-        a.rect(0, y0, u0, y1, 0, HATCH)
-        a.rect(u1, y0, D, y1, 0, HATCH)
-        g0, g1 = sorted((sg * IH / 2, sg * (IH / 2 + GRV_D)))
-        a.rect(RIDGE_Z - GRV_H / 2, g0, RIDGE_Z + GRV_H / 2, g1, 0, f'fill="#ffffff" stroke="{PUR}" stroke-width="1"')
-        # tampa: aba + friso
-        t0, t1 = sorted((sg * (YE - TAB_T), sg * YE))
-        a.rect(D - LIP_H, t0, D, t1, 0, HATCH)
-        f0, f1 = sorted((sg * (YE - 0.05), sg * (YE - 0.05 + FRISO_T)))
-        a.rect(RIDGE_Z - 0.5, f0, RIDGE_Z + 0.5, f1, 0, HATCH)
-    a.rect(D, -OH / 2, TOT, OH / 2, 0, HATCH)
-    # componentes (não hachurados)
-    a.rect(*Z["tela"][:1], -DISP[1] / 2, Z["tela"][1], DISP[1] / 2, 0, f'fill="{NAVY}" stroke="{PUR}" stroke-width="1"')
-    a.rect(Z_BRD, ESP_Y1 - ESP[1], Z_PCB, ESP_Y1, 0, f'fill="#5F5E5A" stroke="{INK}" stroke-width="1"')
-    a.rect(Z_BRD, TP_Y0, Z_PCB, TP_Y0 + TP[1], 0, f'fill="#3B8BD4" stroke="{INK}" stroke-width="1"')
-    a.rect(Z_PF, -PERF[1] / 2, Z_PF + PERF[2], PERF[1] / 2, 0, f'fill="#F1D9A8" stroke="#B8802B" stroke-width="1"')
-    a.rect(bz0, -BAT[1] / 2, bz1, BAT[1] / 2, 0.8, f'fill="#CFEBDD" stroke="#0F6E56" stroke-width="1.2"')
-    a.line(-2, 0, TOT + 2, 0)
-    # letras
-    letras = [("A", FRONT / 2), ("B", (FRONT + Z_BRD) / 2), ("C", (Z_BRD + Z_PCB) / 2), ("D", Z_PF + PERF[2] / 2),
-              ("E", (bz0 + bz1) / 2), ("F", D + LID / 2)]
-    for L, z in letras:
-        x, y = a.p(z, OH / 2)
-        f.raw(f'<line x1="{x:.1f}" y1="{y-6:.1f}" x2="{x:.1f}" y2="{y-30:.1f}" stroke="{GRAY}" stroke-width="0.8"/>')
-        f.raw(f'<circle cx="{x:.1f}" cy="{y-40:.1f}" r="10" fill="#ffffff" stroke="{PUR}" stroke-width="1.2"/>')
-        f.text(x, y - 40, L, 11, "middle", 700, PUR)
-    # cotas em Z (corrente)
-    cad = [0, FRONT, Z_BRD, Z_PCB, Z_PF, Z_PF + PERF[2], bz0, bz1, TOT]
-    for i in range(len(cad) - 1):
-        w = cad[i + 1] - cad[i]
-        a.dim((cad[i], -OH / 2), (cad[i + 1], -OH / 2), 26, "", False)
-        x, y = a.p((cad[i] + cad[i + 1]) / 2, -OH / 2)
-        if w * S < 30:
-            f.text(x, y + 26 + 20, fmt(w), 9, "middle", 400, INK2, -90)
-        else:
-            f.text(x, y + 26 + 12, fmt(w), 10, "middle", 400, INK2)
-    a.dim((0, -OH / 2), (TOT, -OH / 2), 90, fmt(TOT))
-    a.dim((TOT, -OH / 2), (TOT, OH / 2), 34, fmt(OH))
-    a.dim((0, IH / 2), (0, OH / 2), -22, fmt(WALL), True)
-    a.leader(RIDGE_Z, IH / 2 + 0.3, *(a.p(RIDGE_Z, IH / 2)[0] + 40, a.p(RIDGE_Z, IH / 2)[1] - 72), "ranhura 20 × 1,4 × 0,6")
-    a.leader(USB_Z, IH / 2 + 0.6, *(a.p(USB_Z, IH / 2)[0] - 40, a.p(USB_Z, IH / 2)[1] - 72), "rasgo USB-C", "end")
-
-    # ---- B-B
-    b = V(f, 560, 225 + IW / 2 * S + 40, S, 1, -1)      # (Z,X)  +X para cima
-    b.title(TOT / 2, OW / 2 + 12.5, "CORTE B-B", "plano y = +8 (pela lingueta); +X para cima")
-    for sg in (1, -1):
-        b.rect(0, sg * WIN[0] / 2, FRONT, sg * OW / 2, 0, HATCH)
-        b.rect(FRONT, sg * MOL_I[0] / 2, FRONT + 3.0, sg * MOL_O[0] / 2, 0, HATCH)
-    b.rect(0, -OW / 2, D, -IW / 2, 0, HATCH)                   # parede -X
-    b.rect(0, IW / 2, LZ0 - SLOT, OW / 2, 0, HATCH)            # parede +X (até a fenda)
-    b.rect(LZ0, IW / 2, D, OW / 2, 0, HATCH)                    # lingueta + parede
-    b.rect(D, -OW / 2, TOT, OW / 2, 0, HATCH)
-    b.rect(BTN_Z - 1, BTN_TIP + 0.15 - 0.0, BTN_Z + 1, IW / 2, 0, HATCH)   # pino da lingueta
-    b.rect(Z["tela"][0], -DISP[0] / 2, Z["tela"][1], DISP[0] / 2, 0, f'fill="{NAVY}" stroke="{PUR}" stroke-width="1"')
-    b.rect(Z_BRD, -ESP[0] / 2, Z_PCB, ESP[0] / 2, 0, f'fill="#5F5E5A" stroke="{INK}" stroke-width="1"')
-    b.rect(Z_PF, -PERF[0] / 2, Z_PF + PERF[2], PERF[0] / 2, 0, f'fill="#F1D9A8" stroke="#B8802B" stroke-width="1"')
-    b.rect(bz0, -BAT[0] / 2, bz1, BAT[0] / 2, 0.8, f'fill="#CFEBDD" stroke="#0F6E56" stroke-width="1.2"')
-    b.rect(BTN_Z - BTN[1] / 2, BTN_TIP - BTN[2], BTN_Z + BTN[1] / 2, BTN_TIP, 0, f'fill="#B4B2A9" stroke="{INK}" stroke-width="1"')
-    b.line(-2, 0, TOT + 2, 0)
-    b.dim((TOT, -OW / 2), (TOT, OW / 2), 34, fmt(OW))
-    b.dim((LZ0 - SLOT, OW / 2), (LZ0, OW / 2), -22, fmt(SLOT), True)
-    b.dim((LZ0, OW / 2), (LZ1, OW / 2), -44, fmt(LZ1 - LZ0))
-    x, y = b.p(BTN_Z, BTN_TIP - BTN[2] / 2)
-    f.raw(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x-70:.1f}" y2="{y+46:.1f}" stroke="{INK2}" stroke-width="0.8"/>')
-    f.text(x - 74, y + 46, f"botão tátil {fmt(BTN[0])}×{fmt(BTN[1])}×{fmt(BTN[2])}", 10, "end", 400, INK2)
-    x, y = b.p(BTN_Z, (BTN_TIP + IW / 2) / 2 + 0.2)
-    f.raw(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x-95:.1f}" y2="{y-16:.1f}" stroke="{INK2}" stroke-width="0.8"/>')
-    f.text(x - 99, y - 16, "pino 2 × 2 (folga 0,15 do botão)", 10, "end", 400, INK2)
-    # legenda
-    lx, ly = 560, 705
-    f.text(lx, ly, "CAMADAS (Z a partir da frente)", 12, "start", 700)
-    linhas = [("A", "frente impressa (parede da frente + moldura)", f"0 → {fmt(FRONT)}   (moldura até {fmt(FRONT+3)})"),
-              ("B", f"tela Waveshare 1,69\" (vidro até a ponta dos espaçadores)", f"{fmt(FRONT)} → {fmt(Z_BRD)}   ({fmt(DISP[2])})"),
-              ("C", "ESP32 (cima) e TP4056 (baixo), componentes para a tela", f"{fmt(Z_BRD)} → {fmt(Z_PCB)}   ({fmt(BOARDS_T)})"),
-              ("—", "folga (módulos rentes à placa)", f"{fmt(Z_PCB)} → {fmt(Z_PF)}   ({fmt(PERF_GAP)})"),
-              ("D", "placa perfurada", f"{fmt(Z_PF)} → {fmt(Z_PF+PERF[2])}   ({fmt(PERF[2])})"),
-              ("—", "folga p/ pontas de solda + fita isolante", f"{fmt(Z_PF+PERF[2])} → {fmt(bz0)}   ({fmt(BACK_CLR)})"),
-              ("E", "bateria LiPo 103450", f"{fmt(bz0)} → {fmt(bz1)}   ({fmt(BAT[2])})"),
-              ("F", "tampa", f"{fmt(D)} → {fmt(TOT)}   ({fmt(LID)})")]
-    for i, (L, t, z) in enumerate(linhas):
-        y = ly + 26 + i * 22
-        f.text(lx + 6, y, L, 11, "start", 700, PUR)
-        f.text(lx + 30, y, t, 11, "start", 400, INK)
-        f.text(lx + 560, y, z, 11, "end", 400, INK2)
-    f.text(lx, ly + 26 + 8 * 22 + 8, f"Total: {fmt(TOT)} mm.  Espaço útil dentro do corpo: {fmt(IW)} × {fmt(IH)} × {fmt(D-FRONT)} mm.", 11, "start", 600)
-    f.save("tec-02-cortes.svg")
-
-
-# ======================================================================
-# FOLHA 3 — peças impressas
-# ======================================================================
-def folha3():
-    S = 8.0
-    f = Fig(1200, 1160, "keychan — peças impressas: Frente (por dentro) e Tampa",
-            "Frente vista por TRÁS (aberta): aqui +X fica à DIREITA.  Tracejado = oculto.", S, "3/4")
-    oyF = 215 + (LY + LR) * S
-    fr = V(f, 270, oyF, S, 1, -1)
-    fr.title(0, LY + LR + 6, "FRENTE — vista por dentro")
-    fr.rect(LX - LR, OH / 2 - 1.2, LX + LR, LY, 0, OUTL)
-    fr.circ(LX, LY, LR)
-    fr.rect(-OW / 2, -OH / 2, OW / 2, OH / 2, OR)
-    fr.rect(LX - LR + 0.2, OH / 2 - 0.9, LX + LR - 0.2, OH / 2 + 0.5, 0, f'fill="{BODY}" stroke="none"')
-    fr.circ(LX, LY + 0.3, 1.7, WHITE)
-    fr.rect(-IW / 2, -IH / 2, IW / 2, IH / 2, IR, WHITE)
-    fr.rect(-MOL_O[0] / 2, -MOL_O[1] / 2, MOL_O[0] / 2, MOL_O[1] / 2, MOL_O[2], OUTL)
-    fr.rect(-MOL_I[0] / 2, -MOL_I[1] / 2, MOL_I[0] / 2, MOL_I[1] / 2, MOL_I[2], WHITE)
-    fr.rect(-WIN[0] / 2, -WIN[1] / 2, WIN[0] / 2, WIN[1] / 2, WIN[2], f'fill="#F1EFE8" stroke="{PUR}" stroke-width="1.2"')
-    # colunas (3 cantos; o 4º, em cima à ESQUERDA nesta vista, fica livre para os fios)
-    a, bb = IW / 2, IH / 2
-    for sx_, sy_ in ((1, 1), (1, -1), (-1, -1)):
-        x0, x1 = sorted((sx_ * (a - 2.5), sx_ * a))
-        y0, y1 = sorted((sy_ * (bb - 2.5), sy_ * bb))
-        fr.rect(x0, y0, x1, y1, 0, f'fill="{PUR}" fill-opacity="0.35" stroke="{PUR}" stroke-width="1.2"')
-    fr.text(-a + 3.5, bb - 3.3, "livre", 9, col=INK2)
-    # pino da lingueta (por dentro)
-    fr.rect(BTN_TIP + 0.15, BTN_Y - 1, a, BTN_Y + 1, 0, f'fill="{PUR}" stroke="none"')
-    # ocultos
-    fr.rect(a, LY0 - SLOT, OW / 2, LY1 + SLOT, 0, HID)
-    fr.rect(a, LY0, OW / 2, LY1, 0, HID)
-    fr.rect(-OW / 2, -NOTCH_W / 2, -a, NOTCH_W / 2, 0, HID)
-    for sg in (1, -1):
-        y0, y1 = sorted((sg * bb, sg * OH / 2))
-        fr.rect(-USB[0] / 2, y0, USB[0] / 2, y1, 0, HID)
-        g0, g1 = sorted((sg * bb, sg * (bb + GRV_D)))
-        fr.rect(-GRV_W / 2, g0, GRV_W / 2, g1, 0, f'fill="none" stroke="{PUR}" stroke-width="1"')
-    fr.line(-OW / 2 - 4, 0, OW / 2 + 4, 0)
-    fr.line(0, -OH / 2 - 4, 0, OH / 2 + 4)
-    # cotas
-    fr.dim((-OW / 2, -OH / 2), (OW / 2, -OH / 2), 28)
-    fr.dim((-IW / 2, -IH / 2), (IW / 2, -IH / 2), 52, fmt(IW) + " interno")
-    fr.dim((-OW / 2, -OH / 2), (-OW / 2, OH / 2), -34)
-    fr.dim((-IW / 2, -IH / 2), (-IW / 2, IH / 2), -62, fmt(IH) + " interno")
-    fr.dim((OW / 2, -OH / 2), (OW / 2, LY + LR), 64, fmt(LY + LR + OH / 2) + " c/ alça")
-    fr.dim((MOL_O[0] / 2, -3), (-MOL_O[0] / 2, -3), 0, fmt(MOL_O[0]) + " moldura")
-    fr.dim((OW / 2 + 0.0, LY0), (OW / 2, LY1), 22, fmt(LY1 - LY0) + " lingueta", True)
-    fr.dim((OW / 2, 0), (OW / 2, BTN_Y), 22, fmt(BTN_Y))
-    fr.dim((-USB[0] / 2, OH / 2), (USB[0] / 2, OH / 2), -16, fmt(USB[0]), True)
-    x, y = fr.p(-OW / 2, 0)
-    x, y = fr.p(a - 1.25, bb - 1.25)
-    fr.leader(a - 1.25, -bb + 1.25, *(fr.p(a, -bb)[0] + 40, fr.p(a, -bb)[1] + 12), "coluna 3×3 (2,5 visíveis)")
-    fr.leader(a - 0.4, BTN_Y, *(fr.p(a, BTN_Y)[0] - 70, fr.p(a, BTN_Y)[1] + 40), "pino 2×2", "end")
-
-    # ---------------- TAMPA ----------------
-    tx = 900
-    tp = V(f, tx, 215 + OH / 2 * S + 6, S, 1, -1)
-    tp.title(0, OH / 2 + 4, "TAMPA — vista por dentro", "(impressa deitada, abas para cima)")
-    tp.rect(-OW / 2, -OH / 2, OW / 2, OH / 2, OR)
-    for sg in (1, -1):
-        y0, y1 = sorted((sg * (YE - TAB_T), sg * YE))
-        tp.rect(-TAB_W / 2, y0, TAB_W / 2, y1, 0, HATCH)
-        g0, g1 = sorted((sg * YE, sg * (YE + FRISO_T)))
-        tp.rect(-FRISO_W / 2, g0, FRISO_W / 2, g1, 0, HATCH)
-    tp.line(-OW / 2 - 4, 0, OW / 2 + 4, 0)
-    tp.line(0, -OH / 2 - 4, 0, OH / 2 + 4)
-    tp.dim((-OW / 2, -OH / 2), (OW / 2, -OH / 2), 26)
-    tp.dim((-TAB_W / 2, YE - 4.2), (TAB_W / 2, YE - 4.2), 0, fmt(TAB_W) + " aba")
-    tp.dim((-FRISO_W / 2, YE - 8), (FRISO_W / 2, YE - 8), 0, fmt(FRISO_W) + " friso")
-    tp.dim((OW / 2, -OH / 2), (OW / 2, OH / 2), 34)
-    tp.dim((OW / 2 - 0.0, -YE), (OW / 2, YE), 62, fmt(2 * YE) + " (entre abas)")
-
-    # corte da tampa (Y horizontal, Z vertical)
-    ts = V(f, tx, 845, S, 1, -1)    # (Y,Z) Z para cima, z=0 = face externa da tampa
-    ts.title(0, LIP_H + LID + 7, "TAMPA — corte pelo centro (x = 0)")
-    ts.rect(-OH / 2, 0, OH / 2, LID, 0.5, HATCH)
-    for sg in (1, -1):
-        y0, y1 = sorted((sg * (YE - TAB_T), sg * YE))
-        ts.rect(y0, LID, y1, LID + LIP_H, 0, HATCH)
-        g0, g1 = sorted((sg * (YE - 0.05), sg * (YE - 0.05 + FRISO_T)))
-        ts.rect(g0, LID + LIP_H / 2 - 0.5, g1, LID + LIP_H / 2 + 0.5, 0, HATCH)
-    ts.dim((OH / 2, 0), (OH / 2, LID), 26, fmt(LID), True)
-    ts.dim((OH / 2, LID), (OH / 2, LID + LIP_H), 26, fmt(LIP_H), True)
-    ts.dim((-OH / 2, 0), (OH / 2, 0), 22)
-
-    # detalhe do encaixe (zoom)
-    Sd = 30.0
-    zd = V(f, 120 - 24.6 * Sd, 985, Sd, 1, -1)     # (Y, Z) em coordenadas da CAIXA: Z cresce para cima
-    zd.text(24.6, 5.2, "DETALHE DO ENCAIXE (corte, zoom)", 13, "start", 700, dy=-26)
-    zd.text(24.6, 5.2, f"escala ≈ {Sd/3.78:.0f}:1", 10, "start", 400, INK2, dy=-10)
-    # coordenadas: Z de D-4 a D+1.2 ; Y de 24.6 a 28
-    z0 = D - 4.0
-    # parede (Y 26.25..27.55), Z de z0..D  -> usamos v = Z - D + 4
-    def Zv(zz):
-        return zz - D + 4.0
-    zd.rect(IH / 2, 0, OH / 2, Zv(D), 0, HATCH)
-    zd.rect(IH / 2, Zv(RIDGE_Z - GRV_H / 2), IH / 2 + GRV_D, Zv(RIDGE_Z + GRV_H / 2), 0, f'fill="#ffffff" stroke="{PUR}" stroke-width="1"')
-    zd.rect(24.6, Zv(D), OH / 2, Zv(TOT), 0, HATCH)
-    zd.rect(YE - TAB_T, Zv(D - LIP_H), YE, Zv(D), 0, HATCH)
-    zd.rect(YE - 0.05, Zv(RIDGE_Z - 0.5), YE - 0.05 + FRISO_T, Zv(RIDGE_Z + 0.5), 0, HATCH)
-    zd.rect(24.6, 0, BAT[1] / 2, Zv(D), 0, f'fill="#CFEBDD" stroke="#0F6E56" stroke-width="1"')
-    zd.dim((IH / 2 + GRV_D, Zv(RIDGE_Z - GRV_H / 2)), (IH / 2 + GRV_D, Zv(RIDGE_Z + GRV_H / 2)), 28, fmt(GRV_H))
-    zd.dim((YE - 0.05 + FRISO_T, Zv(D - LIP_H)), (YE, Zv(D - LIP_H)), 24, fmt(FRISO_T) + " friso", True)
-    zd.dim((YE, Zv(D - LIP_H)), (IH / 2, Zv(D - LIP_H)), 52, fmt(FIT), True)
-    zd.leader(IH / 2 + GRV_D / 2, Zv(RIDGE_Z + GRV_H / 2) - 0.05, *(zd.p(IH / 2 + GRV_D, Zv(RIDGE_Z))[0] + 120, zd.p(IH / 2, Zv(RIDGE_Z))[1] + 4), f"ranhura {fmt(GRV_W)} × {fmt(GRV_H)}, fundo {fmt(GRV_D)}")
-    x, y = zd.p(YE - TAB_T / 2, Zv(D - 2.3))
-    f.raw(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x-60:.1f}" y2="{y+4:.1f}" stroke="{INK2}" stroke-width="0.8"/><circle cx="{x:.1f}" cy="{y:.1f}" r="1.8" fill="{INK2}"/>')
-    f.text(x - 64, y + 4, f"aba {fmt(TAB_T)} × {fmt(TAB_W)}", 10, "end", 400, INK2)
-    x, y = zd.p(YE + 0.7, Zv(D) + 0.5)
-    f.text(x + 4, y, "tampa", 10, "start", 400, INK2)
-    x, y = zd.p(IH / 2 + 0.2, 0.3)
-    nt = ["NOTAS", f"• Cavidade {fmt(IW)} × {fmt(IH)} (R{fmt(IR)}); parede {fmt(WALL)}; frente {fmt(FRONT)}.",
-          f"• Moldura da tela {fmt(MOL_I[0])} × {fmt(MOL_I[1])} por dentro, 3 de altura.",
-          "• 3 colunas 3×3 apoiam a placa; o 4º canto fica livre p/ os fios.",
-          f"• Entalhe p/ abrir: {fmt(NOTCH_W)} de largura, na lateral direita (−X).",
-          f"• Abas da tampa {fmt(TAB_W)} × {fmt(TAB_T)} × {fmt(LIP_H)}; friso {fmt(FRISO_W)} × {fmt(FRISO_T)}.",
-          f"• Folga da tampa: {fmt(FIT)} por lado (parâmetro FIT)."]
-    for i, t in enumerate(nt):
-        f.text(640, 965 + i * 21, t, 11, "start", 700 if i == 0 else 400, INK if i == 0 else INK2)
-    f.save("tec-03-pecas.svg")
-
-
-# ======================================================================
-# FOLHA 4 — placa perfurada
+# FOLHA 2 — placa perfurada
 # ======================================================================
 def folha4():
     S = 13.0
     f = Fig(1200, 1000, "keychan — placa perfurada 13 × 20 (lado dos componentes)",
-            "Vista do lado virado para a tela (= olhar o chaveiro de frente). Coluna A à esquerda, linha 1 em cima. Passo 2,54 mm.", S, "4/4")
+            "Vista do lado virado para a tela (= olhar o chaveiro de frente). Coluna A à esquerda, linha 1 em cima. Passo 2,54 mm.", S, "2/2")
     W, H = 13 * PITCH, 20 * PITCH
     ox, oy = 120, 125
     v = V(f, ox, oy, S, 1, 1)         # (x da esquerda, y de cima)
@@ -529,7 +301,7 @@ def folha4():
     ey0 = 1.5 * PITCH - (ESP[1] - 7 * PITCH) / 2        # centraliza os 8 pinos no módulo
     v.rect(cx - ESP[0] / 2, ey0, cx + ESP[0] / 2, ey0 + ESP[1], 0.8, f'fill="#4a4946" fill-opacity="0.92" stroke="{INK}" stroke-width="1.2"')
     v.rect(cx - 4.5, ey0 - 0.7, cx + 4.5, ey0 + 6.6, 0.6, f'fill="#B4B2A9" stroke="{INK}" stroke-width="1"')
-    v.text(cx, ey0 + 12.6, "ESP32-C3 Super Mini", 11, w=700, col="#ffffff")
+    v.text(cx, ey0 + 12.6, "U1 ESP32-C3 Super Mini", 11, w=700, col="#ffffff")
     v.text(cx, ey0 + 3.2, "USB-C", 9, col=INK)
     pins_l = ["G5", "G6", "G7", "G8", "G9", "G10", "G20", "G21"]
     pins_r = ["5V", "GND", "3V3", "G4", "G3", "G2", "G1", "G0"]
@@ -546,7 +318,7 @@ def folha4():
     ty0 = 23.95
     v.rect(tx0, ty0, tx0 + TP[0], ty0 + TP[1] - 0.75, 0.8, f'fill="#3B8BD4" fill-opacity="0.92" stroke="{INK}" stroke-width="1.2"')
     v.rect(cx - 4.5, ty0 + TP[1] - 0.75 - 6.6, cx + 4.5, ty0 + TP[1] - 0.75 + 0.75, 0.6, f'fill="#B4B2A9" stroke="{INK}" stroke-width="1"')
-    v.text(cx, ty0 + 10, "TP4056 USB-C", 11, w=700, col="#ffffff")
+    v.text(cx, ty0 + 10, "U2 TP4056 USB-C", 11, w=700, col="#ffffff")
     v.text(cx, ty0 + TP[1] - 4.5, "USB-C", 9, col=INK)
     for i, nme in enumerate(["OUT+", "B+", "B−", "OUT−"]):
         x, y = v.p(tx0 + 1.8 + i * 4.4, ty0 + 1.4)
@@ -554,7 +326,7 @@ def folha4():
     # botão
     by = 17.4
     v.rect(-0.25, by - BTN[0] / 2, -0.25 + BTN[2], by + BTN[0] / 2, 0.3, f'fill="#B4B2A9" stroke="{INK}" stroke-width="1.2"')
-    v.text(2.3, by, "botão", 9, w=700)
+    v.text(2.3, by, "SW1", 9, w=700)
     # pernas do TP4056 e furos da fiação
     for nm, col_, row, cc, colr in (("P1 OUT+", "C", 10, 2, "#E24B4A"), ("P2 OUT−", "L", 11, 11, "#2c2c2a")):
         x, y = v.p((cc + 0.5) * PITCH, (row - 0.5) * PITCH)
@@ -581,30 +353,28 @@ def folha4():
          (f"Placa perfurada: {fmt(PERF[0])} × {fmt(PERF[1])} × {fmt(PERF[2])} (13 × 20 furos)", 600),
          (f"Folga na caixa: {fmt((IW-PERF[0])/2)} mm por lado (cabe em {fmt(IW)} × {fmt(IH)})", 400),
          ("", 400),
-         ("ESP32-C3 Super Mini: 22,5 × 18", 600),
+         ("U1 ESP32-C3 Super Mini: 22,5 × 18", 600),
          ("  pinos nas colunas D e J, linhas 2 a 9 (G5 em D2, 5V em J2)", 400),
          ("  USB-C rente à borda de CIMA", 400),
          ("", 400),
-         (f"TP4056 USB-C: {fmt(TP[1])} × {fmt(TP[0])}, colado com fita dupla face", 600),
+         (f"U2 TP4056 USB-C: {fmt(TP[1])} × {fmt(TP[0])}, colado com fita dupla face", 600),
          ("  USB-C rente à borda de BAIXO, centralizado", 400),
          ("  pernas: OUT+ → C10 · OUT− → L11 (B+ e B− ficam livres)", 400),
          ("", 400),
-         (f"Botão tátil {fmt(BTN[0])} × {fmt(BTN[1])} × {fmt(BTN[2])}: deitado na borda ESQUERDA", 600),
+         (f"SW1 botão tátil {fmt(BTN[0])} × {fmt(BTN[1])} × {fmt(BTN[2])}: deitado na borda ESQUERDA", 600),
          ("  terminais em B6 e B9; a haste passa ~0,25 mm da borda", 400),
          (f"  (centro a {fmt(by)} mm de cima = Y +{fmt(BTN_Y)} no case)", 400),
          ("", 400),
          ("Canto de cima à DIREITA (2 × 2 furos = 5,08 × 5,08): cortado,", 600),
          ("  por ali descem os fios da bateria (o 4º canto do case é livre)", 400),
          ("", 400),
-         ("Fios/trilhas furo a furo: veja trilhas.svg e wokwi.svg", 400)]
+         ("Trilhas furo a furo: trilhas.svg · circuito: esquema.svg", 400)]
     for i, (s_, w_) in enumerate(t):
         f.text(px, 150 + i * 23, s_, 11.5, "start", w_, INK if w_ >= 600 else INK2)
-    f.save("tec-04-placa.svg")
+    f.save("tec-02-placa.svg")
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     folha1()
-    folha2()
-    folha3()
     folha4()

@@ -1,22 +1,17 @@
-"""Case do keychan (Bambu Lab A1) — gera jobs/<nome>.json para o SolidCraft.
-Ajuste as medidas abaixo (meça as suas peças!) e rode, de dentro de cad/:
-    python3 gen_case.py case      (com o runner.sh aberto num Terminal)
-    python3 exportar.py out/case.stl
-
+"""Case do keychan: medidas, modelagem (SolidCraft) e arquivos para a Bambu Lab A1.
+    python3 cad/gen_case.py   ->  cad/keychan_case.sc e cad/imprimir/ (2 STLs + .3mf)
 Eixos: X = largura, Y = altura (alça em +Y), Z = profundidade a partir da frente (Z=0).
 Olhando a tela de frente, +X fica à ESQUERDA."""
-import json, sys
-name = sys.argv[1] if len(sys.argv) > 1 else "case"
+import json, os, shutil, struct, subprocess, sys, tempfile, zipfile
 C = []
 def c(cmd, **p): C.append({"command": cmd, "params": p} if p else {"command": cmd})
 def rr(cx, cy, w, h, r): c("sketch.rectangle.rounded", p0=[round(cx-w/2,3), round(cy-h/2,3)], p1=[round(cx+w/2,3), round(cy+h/2,3)], radius=r)
 def rect(x0, y0, x1, y1): c("sketch.rectangle.two_point", p0=[round(min(x0,x1),3), round(min(y0,y1),3)], p1=[round(max(x0,x1),3), round(max(y0,y1),3)])
-def body_cut(plane, off, draw, dist, tgt, nm):
+def body(op, plane, off, draw, dist, tgt, nm):
     c("sketch.create", plane=plane, offset=off, name=nm); draw(); c("sketch.finish")
-    c("solid.extrude", distance=dist, operation="cut", targets=[tgt], name=nm)
-def body_join(plane, off, draw, dist, tgt, nm):
-    c("sketch.create", plane=plane, offset=off, name=nm); draw(); c("sketch.finish")
-    c("solid.extrude", distance=dist, operation="join", targets=[tgt], name=nm)
+    c("solid.extrude", distance=dist, operation=op, targets=[tgt], name=nm)
+body_cut = lambda *a: body("cut", *a)
+body_join = lambda *a: body("join", *a)
 
 # ---------------- peças (mm) — confira com paquímetro ----------------
 BAT = (34.2, 50.4, 10.4)       # bateria JYH LIP103450 (L, A, espessura) com folga
@@ -26,12 +21,12 @@ TP = (17.0, 27.6)              # TP4056 USB-C
 BOARDS_T = 4.4                 # placa + USB-C (componentes virados para a tela)
 BTN = (6.0, 3.0, 5.0)          # botão tátil 3x6x5 (comprimento, espessura, altura com haste)
 PERF = (33.0, 50.8, 1.6)       # placa perfurada cortada com 13 x 20 furos (passo 2,54)
-PERF_GAP = 0.3                 # módulos colados/soldados rente à placa
+PERF_GAP = 0.3                 # módulos rente à placa
 BACK_CLR = 1.2                 # pontas de solda + fita isolante atrás da placa
 
-WALL, FRONT, LID = 1.3, 1.2, 1.2
+WALL, FRONT, LID = 1.2, 1.2, 1.2
 FIT = 0.2                      # folga da tampa por lado
-IW, IH, IR = 35.0, 52.5, 2.3   # interno: bateria + folga; raio limitado pelos cantos da bateria
+IW, IH, IR = 34.8, 51.4, 1.3   # interno: bateria + 0,6 / 1,0; raio limitado pelos cantos dela
 OW, OH, OR = IW+2*WALL, IH+2*WALL, 4.2
 Z_BRD = FRONT + DISP[2]        # começo da camada das placas
 Z_PCB = Z_BRD + BOARDS_T       # costas dos módulos
@@ -91,6 +86,46 @@ rz = LID + LIP_H/2
 body_join("XZ", ye-0.05, lambda: rect(X-9, -(rz+0.5), X+9, -(rz-0.5)), 0.55, "Tampa", "Friso cima")
 body_join("XZ", -ye-0.5, lambda: rect(X-9, -(rz+0.5), X+9, -(rz-0.5)), 0.55, "Tampa", "Friso baixo")
 
-import os; os.makedirs("jobs", exist_ok=True)
-json.dump({"commands": C}, open(f"jobs/{name}.json", "w"), indent=1)
-print(name, len(C), "comandos; externo %.1f x %.1f x %.1f mm (+ alça)" % (OW, OH, D+LID))
+# ---------------- SolidCraft -> .sc, STLs e .3mf da A1 ----------------
+HERE = os.path.dirname(os.path.abspath(__file__))
+CLI = shutil.which("solidcraft-cli") or "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
+tmp = tempfile.mkdtemp()
+job, stl = os.path.join(tmp, "case.json"), os.path.join(tmp, "case.stl")
+json.dump({"commands": C}, open(job, "w"))
+for out in (os.path.join(HERE, "keychan_case.sc"), stl):
+    subprocess.run([CLI, "run", job, "--out", out, "--quiet"], check=True)
+
+data = open(stl, "rb").read()
+n = struct.unpack("<I", data[80:84])[0]
+parts = {"Frente": ([], 0.0), "Tampa": ([], float(X))}
+for i in range(n):
+    t = struct.unpack("<12f", data[84+i*50: 132+i*50])[3:]
+    parts["Tampa" if (t[0]+t[3]+t[6])/3 > X/2 else "Frente"][0].append(t)
+allp = [t[i:i+3] for ts, _ in parts.values() for t in ts for i in (0, 3, 6)]
+mn = [min(p[k] for p in allp) for k in range(3)]; mx = [max(p[k] for p in allp) for k in range(3)]
+off = (128-(mn[0]+mx[0])/2, 128-(mn[1]+mx[1])/2, -mn[2])          # centro da mesa 256x256
+dst = os.path.join(HERE, "imprimir"); os.makedirs(dst, exist_ok=True)
+objs, items = [], []
+for k, (nm, (ts, x0)) in enumerate(parts.items(), 1):
+    with open(os.path.join(dst, f"keychan_{nm.lower()}.stl"), "wb") as f:
+        f.write(nm.encode().ljust(80) + struct.pack("<I", len(ts)))
+        for t in ts: f.write(struct.pack("<12fH", 0, 0, 0, *[v - x0 if j % 3 == 0 else v for j, v in enumerate(t)], 0))
+    idx, tri = {}, []
+    for t in ts:
+        v = [idx.setdefault(tuple(round(a, 4) for a in t[j:j+3]), len(idx)) for j in (0, 3, 6)]
+        if len(set(v)) == 3: tri.append(v)
+    vs = "".join(f'<vertex x="{a}" y="{b}" z="{z}"/>' for a, b, z in idx)
+    tr = "".join(f'<triangle v1="{a}" v2="{b}" v3="{z}"/>' for a, b, z in tri)
+    objs.append(f'<object id="{k}" name="{nm}" type="model"><mesh><vertices>{vs}</vertices><triangles>{tr}</triangles></mesh></object>')
+    items.append(f'<item objectid="{k}" transform="1 0 0 0 1 0 0 0 1 {off[0]:.4f} {off[1]:.4f} {off[2]:.4f}" printable="1"/>')
+X3 = '<?xml version="1.0" encoding="UTF-8"?>\n'
+with zipfile.ZipFile(os.path.join(dst, "keychan_placa_A1.3mf"), "w", zipfile.ZIP_DEFLATED) as z:
+    z.writestr("[Content_Types].xml", X3 + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+               '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+               '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
+    z.writestr("_rels/.rels", X3 + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+               '<Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+    z.writestr("3D/3dmodel.model", X3 + '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'
+               f'<metadata name="Title">keychan - Bambu Lab A1</metadata><resources>{"".join(objs)}</resources><build>{"".join(items)}</build></model>')
+shutil.rmtree(tmp)
+print("externo %.1f x %.1f x %.1f mm (+ alça);" % (OW, OH, D+LID), ", ".join(f"{k} {len(v[0])} tri" for k, v in parts.items()))

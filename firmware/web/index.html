@@ -1,528 +1,235 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16121f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>keychan</title>
 <style>
-:root{--bg:#16121f;--card:#211b2e;--line:#342b47;--txt:#efeaff;--mut:#9d93b5;--acc:#b69cff;--acc2:#8f6cff;--ok:#6be3a4;--bad:#ff7a8a}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:420px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
-header{display:flex;align-items:center;justify-content:space-between}
-h1{font-size:20px;margin:0;letter-spacing:.5px}
-.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--mut);display:flex;gap:6px;align-items:center}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
-.pill.on i{background:var(--ok)}
-.stage{display:flex;justify-content:center;padding:28px 0 6px;position:relative}
-.device{position:relative;padding:14px;border-radius:52px;background:linear-gradient(155deg,#e4d9ff,#a68ee8 60%,#8c74d6);box-shadow:0 18px 40px #0008,inset 0 2px 4px #fff8}
-.device:before{content:"";position:absolute;left:50%;top:-26px;width:30px;height:30px;margin-left:-15px;border:5px solid #cfc6e6;border-radius:50%;z-index:-1}
-canvas#screen{display:block;width:240px;height:280px;border-radius:34px;background:#000}
-.drop{outline:2px dashed var(--acc);outline-offset:6px;border-radius:52px}
-.info{text-align:center;color:var(--mut);font-size:13px;min-height:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.btn{appearance:none;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;color:var(--txt);background:var(--line);cursor:pointer;text-align:center;display:block;width:100%}
-.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#140f1f}
-.btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1}
+body{margin:0 auto;max-width:300px;padding:20px;background:#111;color:#eee;font:15px system-ui,sans-serif;display:grid;gap:12px}
+canvas{width:240px;height:280px;margin:auto;border-radius:30px;background:#000}
+button,label.b{border:0;border-radius:10px;padding:12px;font:inherit;background:#333;color:#eee;text-align:center;cursor:pointer}
+.p{background:#b69cff;color:#111;font-weight:600}
+button:disabled{opacity:.4}
 input[type=file]{display:none}
-input[type=url]{min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;font:inherit}
-.row .btn{flex:0 0 auto;width:auto}
-small{color:var(--mut);font-size:12px}
-.lbl{font-size:12px;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between}
-.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:8px 4px;border-radius:8px;cursor:pointer}
-.seg button.on{background:var(--line);color:var(--txt)}
-input[type=range]{width:100%;accent-color:var(--acc)}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px}
-.chk input{accent-color:var(--acc);width:18px;height:18px}
-.bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
-.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .15s}
-#status{text-align:center;font-size:14px;min-height:20px}
-#status.err{color:var(--bad)}
-#status.ok{color:var(--ok)}
-.anim-only{display:none}
-.is-anim .anim-only{display:block}
+input[type=range]{width:100%;accent-color:#b69cff}
+.r{display:flex;gap:8px}.r>*{flex:1}
+small,#st{color:#999;text-align:center;font-size:13px}
 </style>
-</head>
-<body>
-<main id="app">
-  <header><h1>keychan</h1><span class="pill" id="pill"><i></i><span>conectando…</span></span></header>
-
-  <div class="stage"><div class="device" id="device"><canvas id="screen" width="240" height="280"></canvas></div></div>
-  <div class="info" id="info">Escolha uma imagem ou GIF</div>
-
-  <div class="card">
-    <label class="btn pri" for="file">Escolher imagem ou GIF</label>
-    <input type="file" id="file" accept="image/*">
-    <div class="row"><input type="url" id="url" placeholder="ou cole um link de imagem"><button class="btn" id="urlBtn">Abrir</button></div>
-    <small>JPG, PNG, WebP, GIF, HEIC, AVIF, BMP, SVG… Dá para arrastar ou colar (Ctrl+V).</small>
-  </div>
-
-  <div class="card">
-    <div><div class="lbl">Ajuste</div>
-      <div class="seg" id="fit"><button data-v="cover" class="on">Preencher</button><button data-v="contain">Caber</button><button data-v="blur">Desfocado</button></div></div>
-    <div class="row"><button class="btn" id="rot">Girar 90°</button></div>
-    <div class="anim-only"><div class="lbl">Qualidade da animação</div>
-      <div class="seg" id="quality"><button data-v="auto" class="on">Auto</button><button data-v="1">240×280</button><button data-v="2">120×140 (+quadros)</button></div></div>
-    <div class="anim-only"><div class="lbl"><span>Velocidade</span><span id="speedV">1×</span></div>
-      <input type="range" id="speed" min="0.25" max="3" step="0.25" value="1"></div>
-    <label class="chk"><input type="checkbox" id="dither" checked> Suavizar degradês (dithering)</label>
-  </div>
-
-  <button class="btn pri" id="send" disabled>Enviar para o chaveiro</button>
-  <div class="bar"><div id="bar"></div></div>
-  <div id="status"></div>
-
-  <div class="card">
-    <div><div class="lbl"><span>Brilho</span><span id="briV"></span></div>
-      <input type="range" id="bri" min="10" max="255" value="200"></div>
-    <label class="chk"><input type="checkbox" id="inv"> Inverter cores (se a tela mostrar negativo)</label>
-    <button class="btn" id="eye">Voltar ao olho</button>
-    <small id="cap"></small>
-  </div>
-
-  <div class="card">
-    <div class="lbl"><span>Atualizar firmware pelo WiFi</span><span id="fwV"></span></div>
-    <label class="btn" for="fw">Escolher firmware.bin</label>
-    <input type="file" id="fw" accept=".bin,application/octet-stream">
-    <small>Gere com <b>pio run</b> (arquivo firmware/.pio/build/keychan/firmware.bin). Mantenha o celular perto e não desligue durante a atualização.</small>
-  </div>
-</main>
-
+<canvas id="cv" width="240" height="280"></canvas>
+<small id="info">Escolha uma imagem ou GIF</small>
+<label class="b p" for="file">Escolher imagem ou GIF</label><input type="file" id="file" accept="image/*">
+<div class="r"><button id="fit">Caber</button><button id="rot">Girar 90°</button></div>
+<button class="p" id="send" disabled>Enviar</button>
+<div id="st"></div>
+<input type="range" id="bri" min="10" max="255">
+<div class="r"><button id="inv">Inverter cores</button><button id="eye">Olho</button></div>
+<label class="b" for="fw">Atualizar firmware.bin</label><input type="file" id="fw" accept=".bin">
+<small id="cap"></small>
 <script>
 'use strict';
-// ===================== funções puras (testáveis) =====================
-// @pure-start
-const W = 240, H = 280, MAX_DEV_FRAMES = 512, MAX_KEEP = 160;
+const W = 240, H = 280, $ = (i) => document.getElementById(i);
+const S = { frames: [], cover: true, rot: 0, cap: 0x150000 - 4096, busy: false, plan: null, out: [] };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const st = (t) => ($('st').textContent = t);
 
-// RGBA -> RGB565 big-endian, com dithering ordenado opcional.
-function toRGB565(px, w, h, dither) {
-  const out = new Uint8Array(w * h * 2);
-  for (let y = 0, i = 0, o = 0; y < h; y++) {
-    for (let x = 0; x < w; x++, i += 4, o += 2) {
-      const t = dither ? BAYER[((y & 3) << 2) | (x & 3)] : 8;
-      const r = Math.min(31, (px[i] + (t >> 1)) >> 3);
-      const g = Math.min(63, (px[i + 1] + (t >> 2)) >> 2);
-      const b = Math.min(31, (px[i + 2] + (t >> 1)) >> 3);
-      const v = (r << 11) | (g << 5) | b;
-      out[o] = v >> 8; out[o + 1] = v & 255;
-    }
+// RGBA -> RGB565 big-endian com dithering ordenado
+function rgb565(px, w, h) {
+  const o = new Uint8Array(w * h * 2);
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+    const t = BAYER[((y & 3) << 2) | (x & 3)];
+    const v = (Math.min(31, (px[i] + (t >> 1)) >> 3) << 11) | (Math.min(63, (px[i + 1] + (t >> 2)) >> 2) << 5) | Math.min(31, (px[i + 2] + (t >> 1)) >> 3);
+    o[i >> 1] = v >> 8; o[(i >> 1) + 1] = v & 255;
   }
-  return out;
+  return o;
 }
 
-// Decodificador LZW do GIF.
-function lzw(minSize, data, count) {
-  const out = new Uint8Array(count);
-  const prefix = new Uint16Array(4096), suffix = new Uint8Array(4096), stack = new Uint8Array(4097);
-  const clear = 1 << minSize, eoi = clear + 1;
-  let size = minSize + 1, mask = (1 << size) - 1, next = eoi + 1;
-  let old = -1, first = 0, bits = 0, datum = 0, op = 0;
-  for (let i = 0; i < clear; i++) suffix[i] = i;
-  for (let i = 0; i < data.length && op < count; i++) {
-    datum |= data[i] << bits; bits += 8;
-    while (bits >= size && op < count) {
-      let code = datum & mask; datum >>>= size; bits -= size;
-      if (code === clear) { size = minSize + 1; mask = (1 << size) - 1; next = eoi + 1; old = -1; continue; }
+// GIF: LZW + composição dos quadros (a página roda em http, sem ImageDecoder)
+function lzw(min, data, n) {
+  const out = new Uint8Array(n), pre = new Uint16Array(4096), suf = new Uint8Array(4096), stk = new Uint8Array(4097);
+  const clear = 1 << min, eoi = clear + 1;
+  let size = min + 1, mask = (1 << size) - 1, next = eoi + 1, old = -1, first = 0, bits = 0, acc = 0, op = 0;
+  for (let i = 0; i < clear; i++) suf[i] = i;
+  for (let i = 0; i < data.length && op < n; i++) {
+    acc |= data[i] << bits; bits += 8;
+    while (bits >= size && op < n) {
+      let code = acc & mask; acc >>>= size; bits -= size;
+      if (code === clear) { size = min + 1; mask = (1 << size) - 1; next = eoi + 1; old = -1; continue; }
       if (code === eoi) return out;
-      if (old === -1) { out[op++] = suffix[code]; old = first = code; continue; }
-      const inCode = code; let sp = 0;
-      if (code >= next) { if (code > next) return out; stack[sp++] = first; code = old; }
-      while (code >= clear) { stack[sp++] = suffix[code]; code = prefix[code]; }
-      first = suffix[code]; stack[sp++] = first;
-      if (next < 4096) {
-        prefix[next] = old; suffix[next] = first; next++;
-        if ((next & mask) === 0 && next < 4096) { size++; mask = (1 << size) - 1; }
-      }
-      old = inCode;
-      while (sp > 0 && op < count) out[op++] = stack[--sp];
+      if (old < 0) { out[op++] = suf[code]; old = first = code; continue; }
+      const cur = code; let sp = 0;
+      if (code >= next) { if (code > next) return out; stk[sp++] = first; code = old; }
+      while (code >= clear) { stk[sp++] = suf[code]; code = pre[code]; }
+      first = suf[code]; stk[sp++] = first;
+      if (next < 4096) { pre[next] = old; suf[next] = first; if ((++next & mask) === 0 && next < 4096) mask = (1 << ++size) - 1; }
+      old = cur;
+      while (sp && op < n) out[op++] = stk[--sp];
     }
   }
   return out;
 }
 
-// Lê os blocos de um GIF. onFrame(rgba, delayMs, keep) recebe cada quadro composto.
-function parseGif(buf, onFrame, keepEvery) {
-  const u = new Uint8Array(buf);
-  if (u[0] !== 0x47 || u[1] !== 0x49 || u[2] !== 0x46) throw new Error('GIF inválido');
-  const GW = u[6] | (u[7] << 8), GH = u[8] | (u[9] << 8), gf = u[10];
-  let p = 13, gct = null;
-  if (gf & 0x80) { const n = 3 << ((gf & 7) + 1); gct = u.subarray(p, p + n); p += n; }
-  const canvas = onFrame ? new Uint8ClampedArray(GW * GH * 4) : null;
-  let delay = 100, trans = -1, disp = 0, idx = 0;
-  const subBlocks = () => {
-    const parts = []; let len = 0;
-    while (p < u.length) { const s = u[p++]; if (!s) break; parts.push(u.subarray(p, p + s)); len += s; p += s; }
-    const d = new Uint8Array(len); let o = 0; for (const x of parts) { d.set(x, o); o += x.length; }
-    return d;
-  };
+function gif(buf) {
+  const u = new Uint8Array(buf), GW = u[6] | (u[7] << 8), GH = u[8] | (u[9] << 8);
+  let frames = [];
+  const cv = new Uint8ClampedArray(GW * GH * 4), tmp = mk(GW, GH), tc = tmp.getContext('2d');
+  let p = 13, gct = null, delay = 100, trans = -1, disp = 0, idx = 0, every = 1;
+  if (u[10] & 0x80) { const n = 3 << ((u[10] & 7) + 1); gct = u.subarray(p, p + n); p += n; }
+  const blocks = () => { const a = []; for (let s; p < u.length && (s = u[p++]); p += s) a.push(...u.subarray(p, p + s)); return Uint8Array.from(a); };
   while (p < u.length) {
     const b = u[p++];
-    if (b === 0x3B) break;
     if (b === 0x21) {
-      const label = u[p++];
-      if (label === 0xF9 && u[p] >= 4) {
-        const pf = u[p + 1];
-        delay = (u[p + 2] | (u[p + 3] << 8)) * 10;
-        trans = pf & 1 ? u[p + 4] : -1; disp = (pf >> 2) & 7;
-      }
-      subBlocks();
+      if (u[p++] === 0xF9) { delay = (u[p + 2] | (u[p + 3] << 8)) * 10; trans = u[p + 1] & 1 ? u[p + 4] : -1; disp = (u[p + 1] >> 2) & 7; }
+      blocks();
     } else if (b === 0x2C) {
-      const fx = u[p] | (u[p + 1] << 8), fy = u[p + 2] | (u[p + 3] << 8);
-      const fw = u[p + 4] | (u[p + 5] << 8), fh = u[p + 6] | (u[p + 7] << 8), lf = u[p + 8];
+      const fx = u[p] | (u[p + 1] << 8), fy = u[p + 2] | (u[p + 3] << 8), fw = u[p + 4] | (u[p + 5] << 8), fh = u[p + 6] | (u[p + 7] << 8), lf = u[p + 8];
       p += 9;
       let pal = gct;
       if (lf & 0x80) { const n = 3 << ((lf & 7) + 1); pal = u.subarray(p, p + n); p += n; }
-      const minSize = u[p++];
-      const data = subBlocks();
-      const d = delay < 20 ? 100 : delay;
-      if (canvas) {
-        const keep = idx % keepEvery === 0;
-        const saved = disp === 3 ? canvas.slice() : null;
-        const ix = lzw(minSize, data, fw * fh);
-        const rows = new Array(fh);
-        if (lf & 0x40) { let r = 0; for (const [s, st] of [[0, 8], [4, 8], [2, 4], [1, 2]]) for (let y = s; y < fh; y += st) rows[r++] = y; }
-        else for (let y = 0; y < fh; y++) rows[y] = y;
-        if (pal) {
-          for (let r = 0; r < fh; r++) {
-            const yy = fy + rows[r]; if (yy >= GH) continue;
-            for (let x = 0; x < fw; x++) {
-              const xx = fx + x; if (xx >= GW) continue;
-              const c = ix[r * fw + x]; if (c === trans) continue;
-              const o = (yy * GW + xx) * 4, q = c * 3;
-              canvas[o] = pal[q]; canvas[o + 1] = pal[q + 1]; canvas[o + 2] = pal[q + 2]; canvas[o + 3] = 255;
-            }
-          }
-        }
-        onFrame(canvas, d, keep, GW, GH);
-        if (disp === 2) {
-          for (let y = fy; y < Math.min(GH, fy + fh); y++) canvas.fill(0, (y * GW + fx) * 4, (y * GW + Math.min(GW, fx + fw)) * 4);
-        } else if (saved) canvas.set(saved);
+      const min = u[p++], ix = lzw(min, blocks(), fw * fh), saved = disp === 3 ? cv.slice() : null, rows = [];
+      if (lf & 0x40) for (const [s, d] of [[0, 8], [4, 8], [2, 4], [1, 2]]) for (let y = s; y < fh; y += d) rows.push(y);
+      else for (let y = 0; y < fh; y++) rows.push(y);
+      for (let r = 0; r < fh && pal; r++) for (let x = 0; x < fw; x++) {
+        const c = ix[r * fw + x], yy = fy + rows[r], xx = fx + x;
+        if (c === trans || yy >= GH || xx >= GW) continue;
+        const o = (yy * GW + xx) * 4; cv[o] = pal[c * 3]; cv[o + 1] = pal[c * 3 + 1]; cv[o + 2] = pal[c * 3 + 2]; cv[o + 3] = 255;
       }
-      idx++; delay = 100; trans = -1; disp = 0;
+      const d = delay < 20 ? 100 : delay;
+      if (idx++ % every) frames[frames.length - 1].d += d;  // guarda no máximo ~160 quadros
+      else { tc.putImageData(new ImageData(cv.slice(), GW, GH), 0, 0); frames.push({ c: shrink(tmp), d }); }
+      if (frames.length >= 160) { frames = frames.filter((f, i) => i % 2 ? (frames[i - 1].d += f.d, false) : true); every *= 2; }
+      if (disp === 2) for (let y = fy; y < Math.min(GH, fy + fh); y++) cv.fill(0, (y * GW + fx) * 4, (y * GW + Math.min(GW, fx + fw)) * 4);
+      else if (saved) cv.set(saved);
+      delay = 100; trans = -1; disp = 0;
     } else break;
   }
-  return { w: GW, h: GH, frames: idx };
+  return frames;
 }
 
-// Escolhe resolução e quadros que cabem no chaveiro, preservando o tempo total.
-function planFrames(delays, animated, quality, speed, cap) {
-  const n = delays.length, fb1 = W * H * 2, fb2 = fb1 / 4;
-  let scale = 1;
-  if (animated) scale = quality === '1' ? 1 : quality === '2' ? 2 : (n * fb1 <= cap ? 1 : 2);
-  const fb = scale === 1 ? fb1 : fb2;
-  const m = Math.max(1, Math.min(n, MAX_DEV_FRAMES, Math.floor(cap / fb)));
-  const list = [];
-  for (let k = 0; k < m; k++) {
-    const a = Math.floor(k * n / m), b = Math.floor((k + 1) * n / m);
-    let d = 0; for (let j = a; j < b; j++) d += delays[j];
-    list.push({ i: a, d: Math.max(20, Math.min(60000, Math.round(d / speed))) });
-  }
-  return { scale, list, reduced: m < n, bytes: m * fb };
-}
-// @pure-end
-
-// ===================== interface =====================
-const $ = (id) => document.getElementById(id);
-const screen = $('screen'), sctx = screen.getContext('2d');
-const S = { frames: [], name: '', fit: 'cover', rot: 0, quality: 'auto', speed: 1, cap: 0x270000 - 4096, busy: false, plan: null, rendered: [] };
-let previewIdx = 0, previewAt = 0;
-
-function status(t, cls) { const e = $('status'); e.textContent = t || ''; e.className = cls || ''; }
-function bar(p) { $('bar').style.width = Math.max(0, Math.min(100, p)) + '%'; }
-function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
-function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
-
-// Reduz um quadro de origem para algo leve, mas com resolução de sobra.
-function shrink(src, w, h, minSide) {
-  const s = Math.min(1, minSide / Math.min(w, h));
-  const c = mk(Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)));
-  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
-  x.drawImage(src, 0, 0, c.width, c.height);
+function shrink(src) {  // cópia leve, ainda maior que a tela
+  const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height, k = Math.min(1, 320 / Math.min(w, h));
+  const c = mk(Math.round(w * k) || 1, Math.round(h * k) || 1);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
   return c;
 }
 
-function sniff(u) {
-  if (u[0] === 0x47 && u[1] === 0x49 && u[2] === 0x46) return 'image/gif';
-  if (u[0] === 0x89 && u[1] === 0x50) return 'image/png';
-  if (u[0] === 0x52 && u[1] === 0x49 && u[8] === 0x57 && u[9] === 0x45) return 'image/webp';
-  return '';
+async function decode(f) {
+  const buf = await f.arrayBuffer();
+  if (new TextDecoder().decode(new Uint8Array(buf, 0, 3)) === 'GIF') { const g = gif(buf); if (g.length) return g; }
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.src = url;
+  try { await img.decode(); } catch (e) { throw new Error('Formato não suportado'); } finally { URL.revokeObjectURL(url); }
+  return [{ c: shrink(img), d: 1000 }];
 }
 
-async function decodeGif(buf) {
-  const total = parseGif(buf, null, 1).frames;
-  const every = Math.max(1, Math.ceil(total / MAX_KEEP));
-  const frames = [];
-  let tmp = null, tctx = null, k = 0;
-  parseGif(buf, (rgba, d, keep, gw, gh) => {
-    if (keep || !frames.length) {
-      if (!tmp) { tmp = mk(gw, gh); tctx = tmp.getContext('2d'); }
-      tctx.putImageData(new ImageData(new Uint8ClampedArray(rgba), gw, gh), 0, 0);
-      frames.push({ c: shrink(tmp, gw, gh, 320), d });
-    } else frames[frames.length - 1].d += d;
-    if (++k % 10 === 0) status('Decodificando GIF… ' + k + '/' + total);
-  }, every);
-  return frames;
-}
-
-// Decodificação nativa (secure context only — fica como bônus se disponível).
-async function decodeNative(buf, type) {
-  const dec = new ImageDecoder({ data: buf, type });
-  await dec.tracks.ready; await dec.completed;
-  const n = dec.tracks.selectedTrack.frameCount;
-  if (n < 2) { dec.close(); return null; }
-  const every = Math.max(1, Math.ceil(n / MAX_KEEP)), frames = [];
-  for (let i = 0; i < n; i++) {
-    const { image } = await dec.decode({ frameIndex: i });
-    const d = Math.max(20, (image.duration || 100000) / 1000);
-    if (i % every === 0) frames.push({ c: shrink(image, image.displayWidth, image.displayHeight, 320), d });
-    else frames[frames.length - 1].d += d;
-    image.close();
-  }
-  dec.close();
-  return frames;
-}
-
-function decodeStatic(blob) {
-  const viaImg = () => new Promise((res, rej) => {
-    const url = URL.createObjectURL(blob), img = new Image();
-    img.onload = () => {
-      const w = img.naturalWidth || 480, h = img.naturalHeight || 560;
-      URL.revokeObjectURL(url); res([{ c: shrink(img, w, h, 640), d: 1000 }]);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Formato não suportado por este navegador. Tente JPG/PNG.')); };
-    img.src = url;
-  });
-  if (!window.createImageBitmap) return viaImg();
-  return createImageBitmap(blob).then((bm) => {
-    const r = [{ c: shrink(bm, bm.width, bm.height, 640), d: 1000 }]; bm.close && bm.close(); return r;
-  }, viaImg);
-}
-
-async function decode(blob) {
-  const buf = await blob.arrayBuffer();
-  const type = sniff(new Uint8Array(buf, 0, Math.min(16, buf.byteLength))) || blob.type;
-  if (window.ImageDecoder && /gif|webp|png|avif/.test(type)) {
-    try { const f = await decodeNative(buf, type); if (f) return f; } catch (e) { /* cai para os outros */ }
-  }
-  if (type === 'image/gif') {
-    try { const f = await decodeGif(buf); if (f.length) return f; } catch (e) { /* tenta estático */ }
-  }
-  return decodeStatic(blob);
-}
-
-// Desenha um quadro no tamanho alvo, com ajuste e rotação.
-function draw(ctx, tw, th, src, fit, rot) {
-  const sw = src.width, sh = src.height, swap = rot % 180 !== 0;
-  const iw = swap ? sh : sw, ih = swap ? sw : sh;
-  ctx.save();
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, tw, th);
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  if (fit === 'blur') {
-    const small = mk(Math.ceil(tw / 14), Math.ceil(th / 14));
-    draw(small.getContext('2d'), small.width, small.height, src, 'cover', rot);
-    ctx.drawImage(small, 0, 0, tw, th);
-    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(0, 0, tw, th);
-  }
-  const k = fit === 'cover' ? Math.max(tw / iw, th / ih) : Math.min(tw / iw, th / ih);
-  ctx.translate(tw / 2, th / 2); ctx.rotate(rot * Math.PI / 180);
-  ctx.drawImage(src, -sw * k / 2, -sh * k / 2, sw * k, sh * k);
+function draw(ctx, tw, th, src) {
+  const swap = S.rot % 180, iw = swap ? src.height : src.width, ih = swap ? src.width : src.height;
+  const k = (S.cover ? Math.max : Math.min)(tw / iw, th / ih);
+  ctx.fillRect(0, 0, tw, th);
+  ctx.save(); ctx.translate(tw / 2, th / 2); ctx.rotate(S.rot * Math.PI / 180);
+  ctx.drawImage(src, -src.width * k / 2, -src.height * k / 2, src.width * k, src.height * k);
   ctx.restore();
 }
 
+// Escolhe escala (240x280 se couber, senão 120x140) e junta quadros mantendo o tempo total.
 function rebuild() {
-  const app = $('app');
-  const anim = S.frames.length > 1;
-  app.classList.toggle('is-anim', anim);
   $('send').disabled = !S.frames.length || S.busy;
   if (!S.frames.length) return;
-  const plan = planFrames(S.frames.map((f) => f.d), anim, S.quality, S.speed, S.cap);
-  const tw = W / plan.scale, th = H / plan.scale;
-  S.plan = plan;
-  S.rendered = plan.list.map((it) => {
-    const c = mk(tw, th); draw(c.getContext('2d'), tw, th, S.frames[it.i].c, S.fit, S.rot); return c;
-  });
-  previewIdx = 0; previewAt = 0;
-  const kb = Math.round(plan.bytes / 1024);
-  $('info').textContent = anim
-    ? `${S.frames.length} quadros → ${plan.list.length} enviados · ${tw}×${th} · ${kb} KB` + (plan.reduced ? ' (reduzido p/ caber)' : '')
-    : `Imagem ${S.frames[0].c.width}×${S.frames[0].c.height} · ${kb} KB`;
+  const n = S.frames.length, fb1 = W * H * 2, scale = n * fb1 <= S.cap ? 1 : 2, fb = fb1 / scale / scale;
+  const m = Math.max(1, Math.min(n, 512, Math.floor(S.cap / fb))), tw = W / scale, th = H / scale, list = [];
+  for (let k = 0; k < m; k++) {
+    const a = Math.floor(k * n / m), b = Math.floor((k + 1) * n / m);
+    let d = 0; for (let j = a; j < b; j++) d += S.frames[j].d;
+    list.push({ i: a, d: Math.max(20, Math.min(60000, d)) });
+  }
+  S.plan = { scale, list };
+  S.out = list.map((it) => { const c = mk(tw, th); draw(c.getContext('2d'), tw, th, S.frames[it.i].c); return c; });
+  $('info').textContent = n > 1 ? `${n} quadros → ${m} · ${tw}×${th}` : 'Imagem';
 }
 
-function tick(now) {
-  const r = S.rendered;
-  if (r.length && now >= previewAt) {
-    const c = r[previewIdx % r.length];
-    sctx.imageSmoothingEnabled = c.width === W;
-    sctx.drawImage(c, 0, 0, W, H);
-    previewAt = now + (r.length > 1 ? S.plan.list[previewIdx % r.length].d : 1e9);
-    previewIdx++;
+let pi = 0, pat = 0;
+(function tick(t) {
+  if (S.out.length && t >= pat) {
+    const c = S.out[pi % S.out.length], x = $('cv').getContext('2d');
+    x.drawImage(c, 0, 0, W, H);
+    pat = t + (S.out.length > 1 ? S.plan.list[pi % S.out.length].d : 1e9); pi++;
   }
   requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
+})(0);
 
-async function open(blob, name) {
-  if (S.busy) return;
-  if (!blob) return;
-  status('Abrindo ' + (name || 'imagem') + '…'); bar(0);
-  try {
-    const frames = await decode(blob);
-    S.frames = frames; S.name = name || ''; S.rot = 0;
-    rebuild(); status('Confira a prévia e toque em Enviar.');
-  } catch (e) { status(e.message || 'Não consegui abrir a imagem.', 'err'); }
-}
-
-// ---------- WebSocket com fila de respostas ----------
-function openWs() {
-  return new Promise((resolve, reject) => {
-    const s = new WebSocket('ws://' + location.hostname + ':81');
+function ws() {  // WebSocket com espera por tipo de resposta
+  return new Promise((ok, fail) => {
+    const s = new WebSocket('ws://' + location.hostname + ':81'), q = [];
+    let w = null;
     s.binaryType = 'arraybuffer';
-    const q = []; let waiter = null, dead = false;
     const api = {
-      send: (d) => s.send(d),
-      close: () => { try { s.close(); } catch (e) {} },
-      drain: async () => { while (s.bufferedAmount > 32768 && !dead) await sleep(5); },
-      wait(type, ms) {
-        return new Promise((res, rej) => {
-          const i = q.findIndex((o) => o.type === type || o.type === 'error');
-          if (i >= 0) { const o = q.splice(i, 1)[0]; return o.type === 'error' ? rej(errOf(o)) : res(o); }
-          if (dead) return rej(new Error('Conexão perdida'));
-          const t = setTimeout(() => { waiter = null; rej(new Error('O chaveiro não respondeu')); }, ms);
-          waiter = { type, res: (o) => { clearTimeout(t); res(o); }, rej: (e) => { clearTimeout(t); rej(e); } };
-        });
-      },
+      send: (d) => s.send(d), close: () => s.close(),
+      drain: async () => { while (s.bufferedAmount > 32768 && s.readyState === 1) await new Promise((r) => setTimeout(r, 5)); },
+      wait: (type, ms) => new Promise((res, rej) => {
+        const t = setTimeout(() => { w = null; rej(new Error('sem resposta')); }, ms);
+        const f = (o) => { clearTimeout(t); o.type === type ? res(o) : rej(new Error(o.reason || o.type)); };
+        q.length ? f(q.shift()) : (w = f);
+      }),
     };
-    const errOf = (o) => new Error({ space: 'Não coube na memória', busy: 'Outro envio em andamento', display: 'Display não iniciou' }[o.reason] || 'O chaveiro recusou');
-    const timer = setTimeout(() => { reject(new Error('Sem conexão com o chaveiro')); api.close(); }, 6000);
-    s.onmessage = (ev) => {
-      let o; try { o = JSON.parse(ev.data); } catch (e) { return; }
-      if (o.type === 'hello') { clearTimeout(timer); return resolve(api); }
-      if (waiter && (o.type === waiter.type || o.type === 'error')) {
-        const w = waiter; waiter = null; o.type === 'error' ? w.rej(errOf(o)) : w.res(o);
-      } else q.push(o);
-    };
-    s.onerror = () => { clearTimeout(timer); reject(new Error('Sem conexão com o chaveiro')); };
-    s.onclose = () => { dead = true; if (waiter) { const w = waiter; waiter = null; w.rej(new Error('Conexão perdida')); } };
+    s.onmessage = (e) => { const o = JSON.parse(e.data); if (o.type === 'hello') return ok(api); if (w) { const f = w; w = null; f(o); } else q.push(o); };
+    s.onerror = s.onclose = () => { fail(new Error('sem conexão')); if (w) w({ type: 'error', reason: 'conexão perdida' }); };
   });
 }
 
 async function send() {
-  if (S.busy || !S.plan) return;
-  S.busy = true; $('send').disabled = true; bar(0);
-  let ws = null;
+  S.busy = true; rebuild();
+  let s;
   try {
     const { scale, list } = S.plan, tw = W / scale, th = H / scale;
-    status('Conectando…');
-    ws = await openWs();
-    ws.send(`BEGIN:${scale},${list.length}`);
-    await ws.wait('ready', 15000);
-    const dither = $('dither').checked, CH = 8192;
+    s = await ws();
+    s.send(`BEGIN:${scale},${list.length}`); await s.wait('ready', 15000);
     for (let k = 0; k < list.length; k++) {
-      const px = S.rendered[k].getContext('2d').getImageData(0, 0, tw, th).data;
-      const rgb = toRGB565(px, tw, th, dither);
-      ws.send('F:' + list[k].d);
-      for (let o = 0; o < rgb.length; o += CH) { ws.send(rgb.subarray(o, o + CH)); await ws.drain(); }
-      await ws.wait('ack', 30000);
-      bar((k + 1) / list.length * 100);
-      status(list.length > 1 ? `Enviando quadro ${k + 1}/${list.length}…` : 'Enviando…');
+      const px = rgb565(S.out[k].getContext('2d').getImageData(0, 0, tw, th).data, tw, th);
+      s.send('F:' + list[k].d);
+      for (let o = 0; o < px.length; o += 8192) { s.send(px.subarray(o, o + 8192)); await s.drain(); }
+      await s.wait('ack', 30000);
+      st(`Enviando ${k + 1}/${list.length}`);
     }
-    ws.send('END');
-    await ws.wait('done', 10000);
-    status('Pronto! Já está no chaveiro ✓', 'ok');
-    refresh();
-  } catch (e) {
-    status('Erro: ' + e.message, 'err'); bar(0);
-  } finally {
-    if (ws) ws.close();
-    S.busy = false; $('send').disabled = !S.frames.length;
-  }
+    s.send('END'); await s.wait('done', 10000);
+    st('Pronto ✓'); refresh();
+  } catch (e) { st('Erro: ' + e.message); }
+  if (s) s.close();
+  S.busy = false; rebuild();
 }
 
-// ---------- status do aparelho ----------
 async function refresh() {
-  const pill = $('pill');
   try {
-    const r = await fetch('/status', { cache: 'no-store' }); const j = await r.json();
-    pill.classList.add('on'); pill.lastChild.textContent = 'conectado';
-    if (j.cap && j.cap !== S.cap) { S.cap = j.cap; rebuild(); }
-    if (j.fw) $('fwV').textContent = 'versão ' + j.fw;
-    if (!$('bri').matches(':active')) { $('bri').value = j.bri; $('briV').textContent = Math.round(j.bri / 2.55) + '%'; }
-    $('inv').checked = !!j.inv;
-    const full = Math.floor(j.cap / (W * H * 2)), half = Math.min(MAX_DEV_FRAMES, Math.floor(j.cap / (W * H / 2)));
-    $('cap').textContent = `Agora: ${j.mode === 'play' ? (j.frames > 1 ? `animação (${j.frames} quadros)` : 'imagem') : j.mode === 'recv' ? 'recebendo…' : 'olho'} · cabe até ${full} quadros em 240×280 ou ${half} em 120×140`;
-  } catch (e) { pill.classList.remove('on'); pill.lastChild.textContent = 'desconectado'; }
+    const j = await (await fetch('/status')).json();
+    if (j.cap !== S.cap) { S.cap = j.cap; rebuild(); }
+    if (!$('bri').matches(':active')) $('bri').value = j.bri;
+    S.inv = j.inv;
+    $('cap').textContent = `${j.mode === 'play' ? (j.frames > 1 ? j.frames + ' quadros' : 'imagem') : { eye: 'olho', recv: 'recebendo', update: 'atualizando' }[j.mode]} · fw ${j.fw}`;
+  } catch (e) { $('cap').textContent = 'desconectado'; }
 }
 refresh(); setInterval(refresh, 5000);
 
-// ---------- eventos ----------
-$('file').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) open(f, f.name); e.target.value = ''; });
-$('urlBtn').addEventListener('click', async () => {
-  const u = $('url').value.trim(); if (!u) return;
-  status('Baixando…');
-  try {
-    const r = await fetch(u, { mode: 'cors' }); if (!r.ok) throw 0;
-    const b = await r.blob(); open(b, u.split('/').pop().split('?')[0]);
-  } catch (e) { status('Não deu para baixar (o site bloqueou ou o celular está sem internet). Salve a imagem e use "Escolher".', 'err'); }
-});
-document.addEventListener('paste', (e) => {
-  for (const it of (e.clipboardData || {}).items || []) if (it.type.startsWith('image/')) { open(it.getAsFile(), 'colada'); e.preventDefault(); return; }
-});
-const dev = $('device');
-['dragenter', 'dragover'].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); dev.classList.add('drop'); }));
-['dragleave', 'drop'].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); dev.classList.remove('drop'); }));
-document.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) open(f, f.name); });
-
-function seg(id, key) {
-  $(id).addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    for (const x of $(id).children) x.classList.toggle('on', x === b);
-    S[key] = b.dataset.v; rebuild();
-  });
-}
-seg('fit', 'fit'); seg('quality', 'quality');
-$('rot').addEventListener('click', () => { S.rot = (S.rot + 90) % 360; rebuild(); });
-$('speed').addEventListener('input', (e) => { S.speed = +e.target.value; $('speedV').textContent = S.speed + '×'; rebuild(); });
-$('send').addEventListener('click', send);
-
-let briT = 0;
-$('bri').addEventListener('input', (e) => {
-  const v = e.target.value; $('briV').textContent = Math.round(v / 2.55) + '%';
-  clearTimeout(briT); briT = setTimeout(() => fetch('/bri?v=' + v).catch(() => {}), 80);
-});
-$('bri').addEventListener('change', (e) => fetch('/bri?save=1&v=' + e.target.value).catch(() => {}));
-$('inv').addEventListener('change', (e) => fetch('/inv?v=' + (e.target.checked ? 1 : 0)).catch(() => {}));
-$('fw').addEventListener('change', async (e) => {
+const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw 0; }).catch(() => st('Não deu agora'));
+$('file').onchange = async (e) => {
   const f = e.target.files[0]; e.target.value = '';
   if (!f || S.busy) return;
-  const head = new Uint8Array(await f.slice(0, 1).arrayBuffer());
-  if (head[0] !== 0xE9) { status('Esse arquivo não é um firmware do ESP32 (.bin).', 'err'); return; }
-  if (!confirm(`Atualizar o chaveiro com ${f.name} (${Math.round(f.size / 1024)} KB)?`)) return;
-  S.busy = true; $('send').disabled = true; bar(0); status('Enviando firmware…');
-  const fd = new FormData(); fd.append('firmware', f, f.name);
-  const xhr = new XMLHttpRequest();
-  xhr.open('POST', '/update?size=' + f.size);
-  xhr.upload.onprogress = (ev) => {
-    if (!ev.lengthComputable) return;
-    const p = ev.loaded / ev.total * 100; bar(p); status('Enviando firmware… ' + Math.round(p) + '%');
-  };
-  const done = () => { S.busy = false; $('send').disabled = !S.frames.length; };
-  xhr.onload = () => {
-    if (xhr.status === 200) { status('Atualizado! O chaveiro está reiniciando…', 'ok'); setTimeout(() => location.reload(), 7000); }
-    else status('Erro na atualização: ' + (xhr.responseText || xhr.status), 'err');
-    done();
-  };
-  xhr.onerror = () => { status('A conexão caiu durante a atualização. Chegue mais perto e tente de novo.', 'err'); done(); };
-  xhr.send(fd);
-});
-$('eye').addEventListener('click', async () => {
-  try { const r = await fetch('/eye', { method: 'POST' }); if (!r.ok) throw 0; status('Voltou ao olho', 'ok'); refresh(); }
-  catch (e) { status('Não deu agora (envio em andamento?)', 'err'); }
-});
+  try { S.frames = await decode(f); S.rot = 0; rebuild(); st(''); } catch (err) { st(err.message); }
+};
+$('fit').onclick = () => { S.cover = !S.cover; $('fit').textContent = S.cover ? 'Caber' : 'Preencher'; rebuild(); };
+$('rot').onclick = () => { S.rot = (S.rot + 90) % 360; rebuild(); };
+$('send').onclick = send;
+let bt;
+$('bri').oninput = (e) => { clearTimeout(bt); bt = setTimeout(() => fetch('/bri?v=' + e.target.value), 80); };
+$('bri').onchange = (e) => get('/bri?save=1&v=' + e.target.value);
+$('inv').onclick = () => { S.inv = !S.inv; get('/inv?v=' + (S.inv ? 1 : 0)); };
+$('eye').onclick = () => get('/eye', { method: 'POST' }).then(refresh);
+$('fw').onchange = (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || S.busy || !confirm(`Atualizar com ${f.name}?`)) return;
+  const x = new XMLHttpRequest(), fd = new FormData();
+  fd.append('firmware', f);
+  x.open('POST', '/update?size=' + f.size);
+  x.upload.onprogress = (ev) => st('Firmware ' + Math.round(ev.loaded / ev.total * 100) + '%');
+  x.onload = () => { S.busy = false; st(x.status === 200 ? 'Atualizado, reiniciando…' : 'Erro: ' + x.responseText); if (x.status === 200) setTimeout(() => location.reload(), 7000); };
+  x.onerror = () => { S.busy = false; st('A conexão caiu. Chegue mais perto.'); };
+  S.busy = true; x.send(fd);
+};
 </script>
-</body>
-</html>

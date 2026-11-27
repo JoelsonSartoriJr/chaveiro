@@ -72,7 +72,7 @@ for i in range(8):
 tx0 = hole("G", 1)[0] - 3.35 * P; tx1 = hole("G", 1)[0] + 3.35 * P; ty0 = hole("A", 10)[1] - 0.4 * P
 o.append(R(tx0, ty0, tx1 - tx0, Y0 + 20 * P - ty0 + 2, 6, "#378ADD", "#185FA5", 1, 'opacity=".85"'))
 o.append(R((tx0 + tx1) / 2 - 1.75 * P, Y0 + 17.6 * P, 3.5 * P, 2.7 * P, 4, SIL, "#5F5E5A"))
-o.append(T((tx0 + tx1) / 2, Y0 + 14.8 * P, "TP4056", 14, "middle", 700, "#fff"))
+o.append(T((tx0 + tx1) / 2, Y0 + 14.8 * P, "U2 TP4056", 14, "middle", 700, "#fff"))
 pads = []
 for i, (lab, col) in enumerate((("OUT+", RED), ("B+", RED), ("B−", BLK), ("OUT−", BLK))):
     px = tx0 + (i + .5) * (tx1 - tx0) / 4; py = ty0 + 12
@@ -81,7 +81,7 @@ for i, (lab, col) in enumerate((("OUT+", RED), ("B+", RED), ("B−", BLK), ("OUT
 bx, by6 = hole("B", 6); _, by9 = hole("B", 9)
 o.append(R(FX + 2, by6 - 10, 2 * P - 6, by9 - by6 + 20, 4, "#CECBF6", LIL, 1.5))
 o.append(R(FX - 12, (by6 + by9) / 2 - 9, 14, 18, 2, LIL, LIL))
-o.append(T(FX + P - 2, (by6 + by9) / 2, "botão", 10, "middle", 700, "#3C3489"))
+o.append(T(FX + P - 2, (by6 + by9) / 2, "SW1", 10, "middle", 700, "#3C3489"))
 o += [C(bx, by6, 5, LIL, "#3C3489"), C(bx, by9, 5, BLK, BLK)]
 # P1/P2: pernas curtas dos pads do TP4056 até a placa
 c10 = hole("C", 10); l11 = hole("L", 11)
