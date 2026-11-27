@@ -35,6 +35,7 @@ bateria ligada, mas não carrega.
 ### Esquema
 
 ![Esquema elétrico](docs/img/esquema.svg)
+![Diagrama estilo Wokwi](docs/img/wokwi.svg)
 
 ### Ligações (netlist)
 
@@ -124,7 +125,7 @@ firmware/  src/main.cpp   tudo (tela, animação na flash, WiFi/WebSocket/OTA)
            web/index.html página, embutida em gzip no build (scripts/prebuild.py)
            .env           AP_SSID / AP_PASS opcionais (copie de .env.example)
 cad/       gen_case.py    medidas + modelo; gera keychan_case.sc e imprimir/
-docs/      tools/         geram docs/img (desenhos.py, esquema.py, gerar_trilhas.py)
+docs/      tools/         geram docs/img (desenhos.py, esquema.py, gerar_trilhas.py, gerar_wokwi.py)
 ```
 
 Envio de imagem por WebSocket (porta 81): `BEGIN:escala,quadros` → `ready`;
