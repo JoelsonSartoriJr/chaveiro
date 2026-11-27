@@ -99,7 +99,7 @@ cada fio de U3↔seu pino têm que bipar; J2↔J3, J4↔J3 e J2↔J4 **não** po
 | | |
 | - | - |
 | Enviar imagem | Rede `keychan` → `http://192.168.4.1` → Escolher → Enviar (JPG, PNG, GIF animado…) |
-| Ligar / desligar | Não há botão: fica ligado enquanto houver carga; para desligar de vez, desconecte a bateria |
+| Ligar / desligar | Fica ligado enquanto houver carga; para desligar de vez, desconecte a bateria |
 | Carregar | J2 (embaixo); LED vermelho = carregando |
 | Atualizar firmware | `pio run -t upload` pelo J1, ou `pio run` e envie `firmware/.pio/build/keychan/firmware.bin` pela página |
 | Brilho, inverter cores, voltar ao olho | Na página (ficam salvos) |
@@ -107,13 +107,13 @@ cada fio de U3↔seu pino têm que bipar; J2↔J3, J4↔J3 e J2↔J4 **não** po
 | Problema | Solução |
 | -------- | ------- |
 | Tela preta | Ligue BL direto no 3V3; se acender, confira SPI e VCC no +3V3 |
-| Imagem em negativo | Botão *Inverter cores* |
+| Imagem em negativo | *Inverter cores* na página |
 | Chuvisco | `-DKEYCHAN_SPI_HZ=20000000` em `build_flags` |
 | Rede não aparece | LED azul piscando = falha no WiFi: desligue e ligue |
 | Reinicia com a bateria fraca | Queda do D1 no fim da carga: carregue |
 | Tampa dura ou solta | Mude a folga `TG` (3º valor) em `cad/gen_case.py` |
 
-Sem botão, o chaveiro funciona até a bateria acabar (~13–15 h); a proteção do TP4056 corta
+O chaveiro funciona até a bateria acabar (~13–15 h); a proteção do TP4056 corta
 antes de descarregar demais. Depois é só carregar pelo J2.
 
 ## Código
