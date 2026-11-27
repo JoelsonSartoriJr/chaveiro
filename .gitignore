@@ -1,0 +1,11 @@
+# segredos e gerados
+firmware/.env
+firmware/.pio/
+firmware/src/web_page.h
+cad/jobs/
+cad/out/
+
+# sistema
+.DS_Store
+__pycache__/
+*.pyc
